@@ -5,31 +5,28 @@
 @tailwind utilities;
 
 :root {
-  --bg-page: #050505;
-  --bg-secondary: #141414;
-  --bg-elevated: #1c1c1e;
+  --bg-page: #080808;
+  --bg-secondary: #111111;
   --text-primary: #f5f5f5;
-  --text-secondary: #929292;
-  --border-subtle: rgba(255, 255, 255, 0.12);
+  --text-secondary: #a1a1a1;
+  --border-subtle: #292929;
 }
 
 html.dark {
-  --bg-page: #050505;
-  --bg-secondary: #141414;
-  --bg-elevated: #1c1c1e;
+  --bg-page: #080808;
+  --bg-secondary: #111111;
   --text-primary: #f5f5f5;
-  --text-secondary: #929292;
-  --border-subtle: rgba(255, 255, 255, 0.12);
+  --text-secondary: #a1a1a1;
+  --border-subtle: #292929;
   color-scheme: dark;
 }
 
 html.light {
-  --bg-page: #ffffff;
-  --bg-secondary: #f5f5f7;
-  --bg-elevated: #ffffff;
-  --text-primary: #111111;
-  --text-secondary: #777777;
-  --border-subtle: rgba(0, 0, 0, 0.1);
+  --bg-page: #fafaf8;
+  --bg-secondary: #f3f3f0;
+  --text-primary: #171717;
+  --text-secondary: #686868;
+  --border-subtle: #e7e7e5;
   color-scheme: light;
 }
 
@@ -47,7 +44,7 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 260ms ease, color 260ms ease;
+  transition: background-color 240ms ease, color 240ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -62,7 +59,7 @@ body {
 @keyframes subtleReveal {
   from {
     opacity: 0.72;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -71,7 +68,7 @@ body {
 }
 
 .animate-editorial-reveal {
-  animation: subtleReveal 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: subtleReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -81,15 +78,23 @@ body {
 }
 
 .katex-display {
-  margin: 0.5rem 0;
+  margin: 0.35rem 0;
   overflow-x: auto;
   overflow-y: hidden;
   max-width: 100%;
-  padding-bottom: 0.2rem;
+  padding-bottom: 0.15rem;
 }
 
 .touch-canvas-safe {
   touch-action: pan-y;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 ::-webkit-scrollbar {
@@ -100,9 +105,9 @@ body {
   background: var(--bg-page);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(146, 146, 146, 0.45);
+  background: rgba(161, 161, 161, 0.45);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(146, 146, 146, 0.75);
+  background: rgba(161, 161, 161, 0.75);
 }

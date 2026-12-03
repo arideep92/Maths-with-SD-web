@@ -19,7 +19,7 @@ export function MathsWithSDApp() {
   const { theme, toggleTheme, mounted } = useTheme();
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-[#FFFFFF] text-[#111111] dark:bg-[#050505] dark:text-[#F5F5F5]">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#FAFAF8] text-[#171717] dark:bg-[#080808] dark:text-[#F5F5F5]">
       <Navbar theme={theme} mounted={mounted} onToggleTheme={toggleTheme} />
 
       <main id="main-content">

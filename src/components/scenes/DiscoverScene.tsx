@@ -17,7 +17,7 @@ const CHAPTERS = [
     tag: "Geometry",
     title: "See the Shape Before the Formula",
     description:
-      "Triangle congruence in ICSE and 3D planes in ISC make immediate sense once you picture the angles and symmetry in front of you.",
+      "Congruence and 3D planes click faster when you picture angles and symmetry first.",
     latex: "V - E + F = 2",
   },
   {
@@ -25,7 +25,7 @@ const CHAPTERS = [
     tag: "Algebra",
     title: "Spot the Pattern Inside Equations",
     description:
-      "Quadratic roots, progressions, and matrices follow clear structural rules that stay predictable when you know how each term behaves.",
+      "Quadratics, progressions, and matrices follow clear structure rather than blind steps.",
     latex: "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
   },
   {
@@ -33,7 +33,7 @@ const CHAPTERS = [
     tag: "Calculus",
     title: "Measure How Things Change",
     description:
-      "Limits and derivatives zoom closely into a curve until its slope looks like a straight line, turning rates of change into simple geometry.",
+      "Limits and derivatives zoom into curves until nonlinear change reads like a straight line.",
     latex: "f'(x) = \\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}",
   },
   {
@@ -41,7 +41,7 @@ const CHAPTERS = [
     tag: "Vectors & 3D",
     title: "Combine Direction and Distance",
     description:
-      "Dot products, cross products, and line equations tie coordinate geometry and spatial reasoning together for Class 12 boards and entrance tests.",
+      "Vectors and planes unify coordinate geometry across Class 12 boards and entrance exams.",
     latex: "\\vec{a}\\times\\vec{b} = |\\vec{a}||\\vec{b}|\\sin\\theta\\,\\hat{n}",
   },
 ];
@@ -102,30 +102,28 @@ export function DiscoverScene({
     };
   }, [quality.reducedMotion]);
 
+  const active = CHAPTERS[activeChapter];
+
   return (
     <section
       id="discover"
       ref={sectionRef}
-      className="border-t border-black/[0.10] bg-[#FFFFFF] py-24 text-[#111111] dark:border-white/[0.12] dark:bg-[#050505] dark:text-[#F5F5F5] sm:py-32"
+      className="border-t border-[#E7E7E5] bg-[#FAFAF8] py-14 text-[#171717] dark:border-[#292929] dark:bg-[#080808] dark:text-[#F5F5F5] sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#777777] dark:text-[#929292]">
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#686868] dark:text-[#A1A1A1]">
             01 / Discover
           </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.025em] sm:text-5xl">
+          <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.025em] sm:mt-3 sm:text-5xl">
             How Ideas Connect Across Topics.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#777777] dark:text-[#929292]">
-            Scroll through the four pillars below or select a chapter to see how geometry, algebra,
-            calculus, and vectors fit together.
-          </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
-          {/* Sticky 3D Viewport */}
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-12 lg:items-start lg:gap-14">
+          {/* 3D Viewport: compact h-52 on mobile, sticky square on desktop */}
           <div className="lg:sticky lg:top-24 lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-black/[0.10] bg-[#F5F5F7] dark:border-white/[0.12] dark:bg-[#141414] sm:aspect-square">
+            <div className="relative h-52 w-full overflow-hidden rounded-2xl border border-[#E7E7E5] bg-[#F3F3F0] dark:border-[#292929] dark:bg-[#111111] sm:h-72 lg:aspect-square lg:h-auto">
               {nearViewport ? (
                 <DiscoverCanvas
                   progressRef={progressRef}
@@ -137,28 +135,67 @@ export function DiscoverScene({
                 <div className="h-full w-full" aria-hidden="true" />
               )}
 
-              <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-3 rounded-xl border border-black/[0.10] bg-white/90 px-3.5 py-2 backdrop-blur-md dark:border-white/[0.12] dark:bg-[#1C1C1E]/90">
+              <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2.5 rounded-xl border border-[#E7E7E5] bg-[#FFFFFF]/90 px-3 py-1.5 backdrop-blur-md dark:border-[#292929] dark:bg-[#080808]/90 sm:bottom-4 sm:left-4">
                 <img
                   src="/assets/posters/golden-spiral-poster.webp"
                   alt=""
                   aria-hidden="true"
-                  className="h-8 w-8 rounded-md object-cover grayscale"
+                  className="h-7 w-7 rounded object-cover grayscale"
                   loading="lazy"
                 />
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-wider text-[#777777] dark:text-[#929292]">
-                    Chapter {CHAPTERS[activeChapter].step}
-                  </p>
-                  <p className="font-display text-xs font-semibold">
-                    {CHAPTERS[activeChapter].tag}
+                  <p className="text-[10px] font-medium uppercase tracking-wider text-[#686868] dark:text-[#A1A1A1]">
+                    {active.step} &bull; {active.tag}
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Editorial Concept List */}
-          <div className="divide-y divide-black/[0.10] dark:divide-white/[0.12] lg:col-span-6">
+          {/* Mobile: Compact Interactive Pillar Tabs + Single Detail Card */}
+          <div className="lg:hidden">
+            <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+              {CHAPTERS.map((ch, idx) => {
+                const isActive = idx === activeChapter;
+                return (
+                  <button
+                    key={ch.step}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      setActiveChapter(idx);
+                      progressRef.current = (idx + 0.5) / CHAPTERS.length;
+                    }}
+                    className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+                      isActive
+                        ? "bg-[#171717] text-[#FAFAF8] dark:bg-[#F5F5F5] dark:text-[#080808]"
+                        : "border border-[#E7E7E5] bg-[#FFFFFF] text-[#686868] dark:border-[#292929] dark:bg-[#111111] dark:text-[#A1A1A1]"
+                    }`}
+                  >
+                    {ch.tag}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              key={active.step}
+              className="animate-editorial-reveal mt-4 rounded-2xl border border-[#E7E7E5] bg-[#FFFFFF] p-5 dark:border-[#292929] dark:bg-[#111111]"
+            >
+              <h3 className="font-display text-lg font-semibold tracking-tight">
+                {active.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#686868] dark:text-[#A1A1A1]">
+                {active.description}
+              </p>
+              <div className="mt-3 overflow-x-auto border-t border-[#E7E7E5] pt-3 text-sm dark:border-[#292929]">
+                <MathFormula latex={active.latex} />
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop: Full 4-Chapter Editorial List */}
+          <div className="hidden divide-y divide-[#E7E7E5] dark:divide-[#292929] lg:col-span-6 lg:block">
             {CHAPTERS.map((ch, idx) => {
               const isActive = idx === activeChapter;
               return (
@@ -170,35 +207,35 @@ export function DiscoverScene({
                     setActiveChapter(idx);
                     progressRef.current = (idx + 0.5) / CHAPTERS.length;
                   }}
-                  className="block w-full py-7 text-left transition-colors first:pt-0 last:pb-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] dark:focus-visible:outline-[#F5F5F5]"
+                  className="block w-full py-6 text-left transition-colors first:pt-0 last:pb-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717] dark:focus-visible:outline-[#F5F5F5]"
                 >
-                  <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.18em] text-[#777777] dark:text-[#929292]">
+                  <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.18em] text-[#686868] dark:text-[#A1A1A1]">
                     <span>
                       {ch.step} &bull; {ch.tag}
                     </span>
                     <span
                       className={`h-2 w-2 rounded-full transition-colors ${
                         isActive
-                          ? "bg-[#111111] dark:bg-[#F5F5F5]"
+                          ? "bg-[#171717] dark:bg-[#F5F5F5]"
                           : "bg-black/20 dark:bg-white/25"
                       }`}
                     />
                   </div>
 
                   <h3
-                    className={`mt-2.5 font-display text-2xl font-semibold tracking-tight transition-colors ${
+                    className={`mt-2 font-display text-2xl font-semibold tracking-tight transition-colors ${
                       isActive
-                        ? "text-[#111111] dark:text-[#F5F5F5]"
-                        : "text-[#777777] dark:text-[#929292]"
+                        ? "text-[#171717] dark:text-[#F5F5F5]"
+                        : "text-[#686868] dark:text-[#A1A1A1]"
                     }`}
                   >
                     {ch.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#777777] dark:text-[#929292] sm:text-base">
+                  <p className="mt-2 text-sm leading-relaxed text-[#686868] dark:text-[#A1A1A1] sm:text-base">
                     {ch.description}
                   </p>
 
-                  <div className="mt-4 overflow-x-auto text-sm text-[#111111] dark:text-[#F5F5F5]">
+                  <div className="mt-3.5 overflow-x-auto text-sm text-[#171717] dark:text-[#F5F5F5]">
                     <MathFormula latex={ch.latex} />
                   </div>
                 </button>

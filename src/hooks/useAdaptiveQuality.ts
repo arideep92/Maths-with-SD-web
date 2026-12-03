@@ -51,8 +51,8 @@ export function useAdaptiveQuality(): AdaptiveQuality {
     reducedMotion,
     saveData,
     isMobile,
-    dpr: isMobile ? [1, 1.5] : [1, 2],
-    particleCount: reducedMotion ? 60 : isMobile ? 160 : 280,
+    dpr: isMobile ? [1, 1.25] : [1, 2],
+    particleCount: reducedMotion ? 45 : isMobile ? 90 : 260,
     enableHeavy3D: mounted && !reducedMotion && !saveData,
   };
 }

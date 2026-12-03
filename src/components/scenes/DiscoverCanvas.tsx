@@ -45,9 +45,9 @@ function MorphingCore({
     }
   });
 
-  const wireColor = isDark ? "#E5E5EA" : "#111111";
-  const coreColor = isDark ? "#1C1C1E" : "#27272A";
-  const ringColor = isDark ? "#929292" : "#3F3F46";
+  const wireColor = isDark ? "#E5E5EA" : "#171717";
+  const coreColor = isDark ? "#18181B" : "#27272A";
+  const ringColor = isDark ? "#A1A1A1" : "#52525B";
 
   return (
     <group ref={groupRef}>
@@ -57,16 +57,16 @@ function MorphingCore({
           color={wireColor}
           wireframe
           transparent
-          opacity={isDark ? 0.45 : 0.6}
+          opacity={isDark ? 0.45 : 0.48}
         />
       </mesh>
       <mesh ref={mesh2Ref}>
-        <torusKnotGeometry args={[0.7, 0.18, 96, 16]} />
-        <meshStandardMaterial color={coreColor} metalness={0.65} roughness={0.28} />
+        <torusKnotGeometry args={[0.7, 0.18, 84, 14]} />
+        <meshStandardMaterial color={coreColor} metalness={0.62} roughness={0.32} />
       </mesh>
       <mesh ref={ringRef} rotation={[Math.PI / 3, 0, 0]}>
-        <torusGeometry args={[1.72, 0.02, 16, 80]} />
-        <meshStandardMaterial color={ringColor} transparent opacity={isDark ? 0.55 : 0.65} />
+        <torusGeometry args={[1.72, 0.02, 14, 72]} />
+        <meshStandardMaterial color={ringColor} transparent opacity={0.55} />
       </mesh>
     </group>
   );

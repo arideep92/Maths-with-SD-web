@@ -24,7 +24,7 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -76,14 +76,14 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
           scrolled
-            ? "border-b border-black/[0.10] bg-white/90 backdrop-blur-xl dark:border-white/[0.12] dark:bg-[#050505]/90"
-            : "bg-white/70 backdrop-blur-md dark:bg-[#050505]/65"
+            ? "border-b border-[#E7E7E5] bg-[#FAFAF8]/92 backdrop-blur-xl dark:border-[#292929] dark:bg-[#080808]/92"
+            : "bg-[#FAFAF8]/78 backdrop-blur-md dark:bg-[#080808]/72"
         }`}
       >
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6 lg:px-8">
           <a
             href="#hero"
-            className="rounded-md font-display text-sm font-semibold tracking-[0.14em] text-[#111111] uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] dark:text-[#F5F5F5] dark:focus-visible:outline-[#F5F5F5]"
+            className="rounded-md font-display text-[13px] font-semibold tracking-[0.14em] text-[#171717] uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717] dark:text-[#F5F5F5] dark:focus-visible:outline-[#F5F5F5] sm:text-sm"
           >
             Maths with SD
           </a>
@@ -96,16 +96,16 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative py-1 text-xs font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] dark:focus-visible:outline-[#F5F5F5] ${
+                  className={`relative py-1 text-xs font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717] dark:focus-visible:outline-[#F5F5F5] ${
                     isActive
-                      ? "text-[#111111] dark:text-[#F5F5F5]"
-                      : "text-[#777777] hover:text-[#111111] dark:text-[#929292] dark:hover:text-[#F5F5F5]"
+                      ? "text-[#171717] dark:text-[#F5F5F5]"
+                      : "text-[#686868] hover:text-[#171717] dark:text-[#A1A1A1] dark:hover:text-[#F5F5F5]"
                   }`}
                 >
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-center bg-[#111111] transition-transform duration-200 dark:bg-[#F5F5F5] ${
+                    className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-center bg-[#171717] transition-transform duration-200 dark:bg-[#F5F5F5] ${
                       isActive ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
@@ -120,7 +120,7 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
               onClick={onToggleTheme}
               aria-label={isDark ? "Switch to light appearance" : "Switch to dark appearance"}
               title={isDark ? "Light appearance" : "Dark appearance"}
-              className="group inline-flex h-9 items-center gap-1.5 rounded-full border border-black/[0.10] bg-[#F5F5F7] px-3 text-xs font-medium text-[#111111] transition-all duration-200 hover:bg-black/[0.06] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] dark:border-white/[0.12] dark:bg-[#1C1C1E] dark:text-[#F5F5F5] dark:hover:bg-white/[0.10] dark:focus-visible:outline-[#F5F5F5]"
+              className="group inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E7E7E5] bg-[#FFFFFF] px-3 text-xs font-medium text-[#171717] transition-all duration-200 hover:bg-[#F3F3F0] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:border-[#292929] dark:bg-[#111111] dark:text-[#F5F5F5] dark:hover:bg-[#1A1A1A] dark:focus-visible:outline-[#F5F5F5]"
             >
               {mounted ? (
                 isDark ? (
@@ -151,7 +151,7 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.10] bg-[#F5F5F7] text-[#111111] transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] dark:border-white/[0.12] dark:bg-[#1C1C1E] dark:text-[#F5F5F5] dark:focus-visible:outline-[#F5F5F5] md:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E7E7E5] bg-[#FFFFFF] text-[#171717] transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:border-[#292929] dark:bg-[#111111] dark:text-[#F5F5F5] dark:focus-visible:outline-[#F5F5F5] md:hidden"
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -162,10 +162,10 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
       {open && (
         <div
           id="mobile-nav"
-          className="fixed inset-x-0 top-14 z-40 border-b border-black/[0.10] bg-white/95 px-4 pb-5 pt-2 backdrop-blur-2xl dark:border-white/[0.12] dark:bg-[#050505]/95 md:hidden"
+          className="fixed inset-x-0 top-14 z-40 border-b border-[#E7E7E5] bg-[#FAFAF8]/98 px-4 pb-4 pt-1 backdrop-blur-2xl dark:border-[#292929] dark:bg-[#080808]/98 md:hidden"
         >
           <nav
-            className="divide-y divide-black/[0.08] dark:divide-white/[0.10]"
+            className="divide-y divide-[#E7E7E5] dark:divide-[#292929]"
             aria-label="Mobile Navigation"
           >
             {NAV_ITEMS.map((item) => {
@@ -175,15 +175,15 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`flex items-center justify-between py-3.5 font-display text-base font-medium transition-colors ${
+                  className={`flex min-h-[46px] items-center justify-between py-2.5 font-display text-sm font-medium transition-colors ${
                     isActive
-                      ? "text-[#111111] dark:text-[#F5F5F5]"
-                      : "text-[#777777] hover:text-[#111111] dark:text-[#929292] dark:hover:text-[#F5F5F5]"
+                      ? "text-[#171717] dark:text-[#F5F5F5]"
+                      : "text-[#686868] hover:text-[#171717] dark:text-[#A1A1A1] dark:hover:text-[#F5F5F5]"
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#111111] dark:bg-[#F5F5F5]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#171717] dark:bg-[#F5F5F5]" />
                   )}
                 </a>
               );
