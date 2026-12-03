@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import type { ThemeMode } from "@/hooks/useTheme";
 
@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { id: "mathematics", label: "Mathematics", href: "#mathematics" },
   { id: "approach", label: "Approach", href: "#approach" },
   { id: "courses", label: "Courses", href: "#courses" },
+  { id: "reviews", label: "Reviews", href: "#reviews" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
@@ -22,9 +23,21 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 16);
+      if (progressRef.current) {
+        const docH = Math.max(
+          document.documentElement.scrollHeight - window.innerHeight,
+          1
+        );
+        const pct = Math.min(100, Math.max(0, (y / docH) * 100));
+        progressRef.current.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -45,7 +58,7 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
           setActiveId(visible[0].target.id);
         }
       },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.4] }
+      { rootMargin: "-28% 0px -55% 0px", threshold: [0.1, 0.4] }
     );
 
     sections.forEach((sec) => observer.observe(sec));
@@ -80,15 +93,21 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
             : "bg-[#FAFAF8]/85 backdrop-blur-md dark:bg-[#080808]/80"
         }`}
       >
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:h-16 sm:px-6">
+        <div
+          ref={progressRef}
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-[#171717]/40 transition-transform duration-75 dark:bg-[#F5F5F5]/40"
+        />
+
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-3.5 min-[360px]:px-4 sm:h-16 sm:px-6">
           <a
             href="#hero"
-            className="rounded-md font-display text-[13px] font-semibold tracking-[0.12em] text-[#171717] uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717] dark:text-[#F5F5F5] dark:focus-visible:outline-[#F5F5F5] sm:text-sm"
+            className="rounded-md font-display text-[12px] font-semibold tracking-[0.1em] text-[#171717] uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717] dark:text-[#F5F5F5] dark:focus-visible:outline-[#F5F5F5] min-[360px]:text-[13px] min-[360px]:tracking-[0.12em] sm:text-sm"
           >
             Maths with SD
           </a>
 
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary Navigation">
+          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary Navigation">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -114,12 +133,12 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 min-[360px]:gap-2">
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E2E2DF] bg-[#F0F0EE] px-3 text-xs font-medium text-[#171717] transition-colors hover:bg-[#E7E7E4] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:border-[#2A2A2A] dark:bg-[#171717] dark:text-[#F5F5F5] dark:hover:bg-[#222222] dark:focus-visible:outline-[#F5F5F5]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E2E2DF] bg-[#F0F0EE] px-2.5 text-xs font-medium text-[#171717] transition-colors hover:bg-[#E7E7E4] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:border-[#2A2A2A] dark:bg-[#171717] dark:text-[#F5F5F5] dark:hover:bg-[#222222] dark:focus-visible:outline-[#F5F5F5] sm:px-3"
             >
               {mounted ? (
                 isDark ? (
@@ -152,28 +171,46 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
         </div>
       </header>
 
-      {open && (
-        <div
-          id="mobile-nav"
-          className="fixed inset-x-0 top-14 z-40 border-b border-[#E2E2DF] bg-[#FAFAF8]/98 px-4 pb-3 pt-1 backdrop-blur-2xl dark:border-[#2A2A2A] dark:bg-[#080808]/98 md:hidden"
+      {/* Smooth Mobile Drawer Navigation */}
+      <div
+        id="mobile-nav"
+        aria-hidden={!open}
+        className={`fixed inset-x-0 top-14 z-40 border-b border-[#E2E2DF] bg-[#FAFAF8]/98 px-4 backdrop-blur-2xl transition-all duration-200 ease-out dark:border-[#2A2A2A] dark:bg-[#080808]/98 md:hidden ${
+          open
+            ? "pointer-events-auto translate-y-0 py-2 opacity-100"
+            : "pointer-events-none -translate-y-2 h-0 overflow-hidden border-b-0 py-0 opacity-0"
+        }`}
+      >
+        <nav
+          className="divide-y divide-[#E2E2DF] dark:divide-[#2A2A2A]"
+          aria-label="Mobile Navigation"
         >
-          <nav
-            className="divide-y divide-[#E2E2DF] dark:divide-[#2A2A2A]"
-            aria-label="Mobile Navigation"
-          >
-            {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
               <a
                 key={item.href}
                 href={item.href}
+                tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
-                className="flex min-h-[44px] items-center justify-between py-2.5 text-sm font-medium text-[#171717] dark:text-[#F5F5F5]"
+                className={`flex min-h-[46px] items-center justify-between py-2.5 text-sm font-medium transition-colors ${
+                  isActive
+                    ? "text-[#171717] dark:text-[#F5F5F5]"
+                    : "text-[#666666] dark:text-[#A1A1A1]"
+                }`}
               >
                 <span>{item.label}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-[#171717] dark:bg-[#F5F5F5]"
+                  />
+                )}
               </a>
-            ))}
-          </nav>
-        </div>
-      )}
+            );
+          })}
+        </nav>
+      </div>
     </>
   );
 }

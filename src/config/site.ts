@@ -63,6 +63,20 @@ export const siteConfig = {
     headline: "Conceptual Understanding Over Memorization.",
     philosophy:
       "Every problem becomes approachable when the underlying idea is clear. Classes emphasize logical reasoning, step-by-step derivation, and independent problem-solving so students know why a method works rather than relying on memorized shortcuts.",
+    highlights: [
+      {
+        title: "First-Principles Derivations",
+        detail: "Theorems are unpacked logically before applying formulas.",
+      },
+      {
+        title: "Board-Aligned Clarity",
+        detail: "Dedicated tracks matching CISCE, CBSE, WBBSE & entrance formats.",
+      },
+      {
+        title: "Step-by-Step Guidance",
+        detail: "Calm, patient doubt resolution so students think independently.",
+      },
+    ],
     profileRows: [
       {
         label: "Name",

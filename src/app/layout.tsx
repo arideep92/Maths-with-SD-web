@@ -17,18 +17,43 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Maths with SD | Think. Explore. Solve.",
+  metadataBase: new URL("https://maths-with-sd.pages.dev"),
+  title: "Maths with SD | Concept-Focused Mathematics Coaching",
   description:
-    "Concept-first mathematics education for ICSE, ISC, CBSE, WBBSE, WBCHSE, WBJEE & JEE. Don't memorize mathematics. Understand it.",
+    "Concept-focused mathematics coaching by Soumen Das (B.Tech in Computer Science and Engineering, Jadavpur University) for ICSE, ISC, CBSE, WBBSE, WBCHSE, WBJEE & JEE in Bidhannagar, Kolkata.",
   keywords: [
     "Maths with SD",
-    "ICSE Mathematics",
-    "ISC Mathematics",
-    "CBSE Mathematics",
+    "Soumen Das Mathematics",
+    "Soumen Sir Math Coaching Center",
+    "ICSE Mathematics Kolkata",
+    "ISC Mathematics Bidhannagar",
+    "CBSE Mathematics Salt Lake",
     "WBBSE Mathematics",
     "WBJEE Mathematics",
     "JEE Mathematics",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Maths with SD | Mathematics, Made Clear.",
+    description:
+      "Concept-focused mathematics coaching by Soumen Das (Jadavpur University) in Sector 2, Bidhannagar, Kolkata.",
+    url: "https://maths-with-sd.pages.dev",
+    siteName: "Maths with SD",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Maths with SD | Mathematics, Made Clear.",
+    description:
+      "Concept-focused mathematics coaching for school boards and competitive examinations.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {
@@ -41,6 +66,43 @@ export const viewport: Viewport = {
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('maths-with-sd-theme');var r=document.documentElement;if(t==='light'){r.classList.remove('dark');r.classList.add('light');}else{r.classList.remove('light');r.classList.add('dark');}}catch(e){}})();`;
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Maths with SD",
+  alternateName: "Soumen Sir's Math Coaching Center",
+  url: "https://maths-with-sd.pages.dev",
+  description:
+    "Concept-focused mathematics coaching for ICSE, ISC, CBSE, WBBSE, WBCHSE, WBJEE, and JEE by Soumen Das.",
+  founder: {
+    "@type": "Person",
+    name: "Soumen Das",
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Jadavpur University",
+    },
+  },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "SA-14, Canal Side Rd, AG Block, Sector 2",
+    addressLocality: "Bidhannagar, Kolkata",
+    addressRegion: "West Bengal",
+    postalCode: "700091",
+    addressCountry: "IN",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 22.5993324,
+    longitude: 88.4253361,
+  },
+  sameAs: ["https://maps.app.goo.gl/NDDujnMbtyKHC6A48"],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "5.0",
+    reviewCount: "126",
+  },
+};
 
 export default function RootLayout({
   children,
@@ -55,6 +117,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
       </head>
       <body className="min-h-screen bg-[#FAFAF8] text-[#171717] antialiased selection:bg-[#171717] selection:text-[#FAFAF8] dark:bg-[#080808] dark:text-[#F5F5F5] dark:selection:bg-[#F5F5F5] dark:selection:text-[#080808]">
         <a

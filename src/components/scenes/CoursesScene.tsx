@@ -1,20 +1,56 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { DepthCard } from "@/components/ui/DepthCard";
 import { buildWhatsAppUrl } from "@/config/site";
 import { courses, type CourseCategory, type CourseItem } from "@/data/courses";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORY_TABS: { id: CourseCategory; label: string }[] = [
   { id: "school", label: "School Boards" },
   { id: "competitive", label: "Competitive" },
 ];
 
-export function CoursesScene() {
+export function CoursesScene({ reducedMotion }: { reducedMotion: boolean }) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [categoryFilter, setCategoryFilter] = useState<"all" | CourseCategory>("all");
   const [selectedId, setSelectedId] = useState<string>(courses[0].id);
   const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
   const [desktopDetailsOpen, setDesktopDetailsOpen] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const blocks = el.querySelectorAll("[data-course-reveal]");
+      if (blocks.length > 0) {
+        gsap.fromTo(
+          blocks,
+          { opacity: 0, y: 16 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.62,
+            stagger: 0.08,
+            ease: "power2.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
   const visibleCourses =
     categoryFilter === "all"
@@ -50,9 +86,9 @@ export function CoursesScene() {
             );
 
             return (
-              <div key={course.id} className="py-3.5">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
+              <div key={course.id} className="py-4">
+                <div className="flex flex-wrap items-start justify-between gap-2.5">
+                  <div className="min-w-0 flex-1">
                     <h3 className="font-display text-base font-semibold">{course.shortLabel}</h3>
                     <p className="mt-0.5 text-xs text-[#666666] dark:text-[#A1A1A1]">
                       {course.classes}
@@ -65,7 +101,7 @@ export function CoursesScene() {
                     href={enquiryHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#171717] px-3.5 py-1.5 text-xs font-medium text-[#FAFAF8] active:scale-95 dark:bg-[#F5F5F5] dark:text-[#080808]"
+                    className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-full bg-[#171717] px-3.5 py-1.5 text-xs font-medium text-[#FAFAF8] transition-opacity hover:opacity-88 active:scale-95 dark:bg-[#F5F5F5] dark:text-[#080808]"
                   >
                     <span>Enquire</span>
                     <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -80,7 +116,7 @@ export function CoursesScene() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setExpandedMobileId(isOpen ? null : course.id)}
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#171717] dark:text-[#F5F5F5]"
+                  className="mt-2 inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-[#171717] dark:text-[#F5F5F5]"
                 >
                   <span>{isOpen ? "Hide syllabus" : "Syllabus details"}</span>
                   <ChevronDown
@@ -116,10 +152,14 @@ export function CoursesScene() {
   return (
     <section
       id="courses"
-      className="border-t border-[#E2E2DF] bg-[#FAFAF8] py-12 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] sm:py-20"
+      ref={sectionRef}
+      className="border-t border-[#E2E2DF] bg-[#FAFAF8] py-12 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] sm:py-22"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="mx-auto max-w-5xl px-3.5 min-[360px]:px-4 sm:px-6">
+        <div
+          data-course-reveal
+          className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+        >
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-4xl">
               Courses
@@ -132,12 +172,12 @@ export function CoursesScene() {
           <div
             role="group"
             aria-label="Filter courses by category"
-            className="inline-flex self-start rounded-full border border-[#E2E2DF] bg-[#F0F0EE] p-1 dark:border-[#2A2A2A] dark:bg-[#171717]"
+            className="inline-flex max-w-full flex-wrap self-start rounded-full border border-[#E2E2DF] bg-[#F0F0EE] p-1 dark:border-[#2A2A2A] dark:bg-[#171717]"
           >
             <button
               type="button"
               onClick={() => handleCategorySwitch("all")}
-              className={`min-h-[34px] rounded-full px-3.5 py-1 text-xs font-medium transition-colors ${
+              className={`min-h-[36px] rounded-full px-3 py-1 text-xs font-medium transition-colors min-[360px]:px-3.5 ${
                 categoryFilter === "all"
                   ? "bg-[#171717] text-[#FAFAF8] dark:bg-[#F5F5F5] dark:text-[#080808]"
                   : "text-[#666666] hover:text-[#171717] dark:text-[#A1A1A1] dark:hover:text-[#F5F5F5]"
@@ -150,7 +190,7 @@ export function CoursesScene() {
                 key={tab.id}
                 type="button"
                 onClick={() => handleCategorySwitch(tab.id)}
-                className={`min-h-[34px] rounded-full px-3.5 py-1 text-xs font-medium transition-colors ${
+                className={`min-h-[36px] rounded-full px-3 py-1 text-xs font-medium transition-colors min-[360px]:px-3.5 ${
                   categoryFilter === tab.id
                     ? "bg-[#171717] text-[#FAFAF8] dark:bg-[#F5F5F5] dark:text-[#080808]"
                     : "text-[#666666] hover:text-[#171717] dark:text-[#A1A1A1] dark:hover:text-[#F5F5F5]"
@@ -163,13 +203,16 @@ export function CoursesScene() {
         </div>
 
         {/* Mobile: Compact Expandable Rows (< md) */}
-        <div className="mt-6 md:hidden">
+        <div data-course-reveal className="mt-6 md:hidden">
           {renderMobileGroup("School Boards", schoolCourses)}
           {renderMobileGroup("Competitive Examinations", competitiveCourses)}
         </div>
 
-        {/* Desktop/Tablet: Side Selector + Compact Detail Panel (md+) */}
-        <div className="mt-8 hidden md:grid md:grid-cols-12 md:items-start md:gap-10">
+        {/* Desktop/Tablet: Side Selector + 3D Depth Detail Panel (md+) */}
+        <div
+          data-course-reveal
+          className="mt-8 hidden md:grid md:grid-cols-12 md:items-start md:gap-10"
+        >
           <div role="tablist" aria-label="Course Tracks" className="md:col-span-5">
             {schoolCourses.length > 0 && (
               <>
@@ -189,9 +232,9 @@ export function CoursesScene() {
                           setSelectedId(course.id);
                           setDesktopDetailsOpen(false);
                         }}
-                        className={`flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-left transition-colors ${
+                        className={`flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-left transition-all duration-150 ${
                           active
-                            ? "bg-[#171717] text-[#FAFAF8] dark:bg-[#F5F5F5] dark:text-[#080808]"
+                            ? "bg-[#171717] text-[#FAFAF8] shadow-sm dark:bg-[#F5F5F5] dark:text-[#080808]"
                             : "text-[#666666] hover:bg-[#F0F0EE] hover:text-[#171717] dark:text-[#A1A1A1] dark:hover:bg-[#171717] dark:hover:text-[#F5F5F5]"
                         }`}
                       >
@@ -234,9 +277,9 @@ export function CoursesScene() {
                           setSelectedId(course.id);
                           setDesktopDetailsOpen(false);
                         }}
-                        className={`flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-left transition-colors ${
+                        className={`flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-left transition-all duration-150 ${
                           active
-                            ? "bg-[#171717] text-[#FAFAF8] dark:bg-[#F5F5F5] dark:text-[#080808]"
+                            ? "bg-[#171717] text-[#FAFAF8] shadow-sm dark:bg-[#F5F5F5] dark:text-[#080808]"
                             : "text-[#666666] hover:bg-[#F0F0EE] hover:text-[#171717] dark:text-[#A1A1A1] dark:hover:bg-[#171717] dark:hover:text-[#F5F5F5]"
                         }`}
                       >
@@ -258,67 +301,72 @@ export function CoursesScene() {
             )}
           </div>
 
-          <div
-            role="tabpanel"
-            aria-label={activeCourse.title}
-            className="rounded-2xl border border-[#E2E2DF] bg-[#F0F0EE] p-7 dark:border-[#2A2A2A] dark:bg-[#171717] md:col-span-7"
-          >
-            <p className="text-xs font-medium text-[#666666] dark:text-[#A1A1A1]">
-              {activeCourse.classes} &bull; {activeCourse.badge}
-            </p>
-            <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight">
-              {activeCourse.title}
-            </h3>
+          <div className="md:col-span-7">
+            <DepthCard reducedMotion={reducedMotion} tiltStrength={3.5} className="p-7">
+              <div role="tabpanel" aria-label={activeCourse.title}>
+                <p className="text-xs font-medium text-[#666666] dark:text-[#A1A1A1]">
+                  {activeCourse.classes} &bull; {activeCourse.badge}
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight">
+                  {activeCourse.title}
+                </h3>
 
-            {activeCourse.availabilityNote && (
-              <p className="mt-1.5 text-xs text-[#666666] dark:text-[#A1A1A1]">
-                {activeCourse.availabilityNote}
-              </p>
-            )}
+                {activeCourse.availabilityNote && (
+                  <p className="mt-1.5 text-xs text-[#666666] dark:text-[#A1A1A1]">
+                    {activeCourse.availabilityNote}
+                  </p>
+                )}
 
-            <p className="mt-3 text-sm leading-relaxed text-[#666666] dark:text-[#A1A1A1] sm:text-base">
-              {activeCourse.summary}
-            </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#666666] dark:text-[#A1A1A1] sm:text-base">
+                  {activeCourse.summary}
+                </p>
 
-            <div className="mt-5 border-t border-[#E2E2DF] pt-4 dark:border-[#2A2A2A]">
-              <button
-                type="button"
-                aria-expanded={desktopDetailsOpen}
-                onClick={() => setDesktopDetailsOpen((v) => !v)}
-                className="flex w-full items-center justify-between text-xs font-medium text-[#171717] dark:text-[#F5F5F5]"
-              >
-                <span>{desktopDetailsOpen ? "Hide syllabus details" : "View syllabus details"}</span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={`h-4 w-4 transition-transform duration-200 ${
-                    desktopDetailsOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
+                <div className="mt-5 border-t border-[#E2E2DF] pt-4 dark:border-[#2A2A2A]">
+                  <button
+                    type="button"
+                    aria-expanded={desktopDetailsOpen}
+                    onClick={() => setDesktopDetailsOpen((v) => !v)}
+                    className="flex w-full items-center justify-between text-xs font-medium text-[#171717] dark:text-[#F5F5F5]"
+                  >
+                    <span>
+                      {desktopDetailsOpen ? "Hide syllabus details" : "View syllabus details"}
+                    </span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-4 w-4 transition-transform duration-200 ${
+                        desktopDetailsOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
 
-              {desktopDetailsOpen && (
-                <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-[#666666] dark:text-[#A1A1A1]">
-                  {activeCourse.syllabusFocus.map((topic) => (
-                    <li key={topic} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#666666] dark:bg-[#A1A1A1]" />
-                      <span>{topic}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+                  {desktopDetailsOpen && (
+                    <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-[#666666] dark:text-[#A1A1A1]">
+                      {activeCourse.syllabusFocus.map((topic) => (
+                        <li key={topic} className="flex items-start gap-2.5">
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#666666] dark:bg-[#A1A1A1]" />
+                          <span>{topic}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
 
-            <div className="mt-6">
-              <a
-                href={courseWhatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#171717] px-6 py-2.5 text-xs font-medium text-[#FAFAF8] transition-opacity hover:opacity-88 active:scale-[0.98] dark:bg-[#F5F5F5] dark:text-[#080808]"
-              >
-                <span>Enquire for {activeCourse.shortLabel}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
+                <div className="mt-6">
+                  <a
+                    href={courseWhatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#171717] px-6 py-2.5 text-xs font-medium text-[#FAFAF8] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-92 active:scale-[0.98] dark:bg-[#F5F5F5] dark:text-[#080808]"
+                  >
+                    <span>Enquire for {activeCourse.shortLabel}</span>
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
+              </div>
+            </DepthCard>
           </div>
         </div>
       </div>

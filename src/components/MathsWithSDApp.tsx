@@ -5,6 +5,7 @@ import { MeetSDScene } from "@/components/scenes/MeetSDScene";
 import { MathStoryScene } from "@/components/scenes/MathStoryScene";
 import { ApproachScene } from "@/components/scenes/ApproachScene";
 import { CoursesScene } from "@/components/scenes/CoursesScene";
+import { ReviewsScene } from "@/components/scenes/ReviewsScene";
 import { AdmissionsScene } from "@/components/scenes/AdmissionsScene";
 import { ClosingScene } from "@/components/scenes/ClosingScene";
 import { Navbar } from "@/components/ui/Navbar";
@@ -23,8 +24,9 @@ export function MathsWithSDApp() {
         <MeetSDScene reducedMotion={quality.reducedMotion} />
         <MathStoryScene quality={quality} theme={theme} />
         <ApproachScene reducedMotion={quality.reducedMotion} />
-        <CoursesScene />
-        <AdmissionsScene />
+        <CoursesScene reducedMotion={quality.reducedMotion} />
+        <ReviewsScene reducedMotion={quality.reducedMotion} />
+        <AdmissionsScene reducedMotion={quality.reducedMotion} />
       </main>
       <ClosingScene />
     </div>

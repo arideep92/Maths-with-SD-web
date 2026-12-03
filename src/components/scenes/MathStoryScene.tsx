@@ -110,11 +110,11 @@ export function MathStoryScene({
         <div className="absolute inset-0 bg-gradient-to-b from-[#F0F0EE]/85 via-transparent to-[#F0F0EE]/90 dark:from-[#171717]/85 dark:via-transparent dark:to-[#171717]/90" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div className="relative z-10 mx-auto max-w-5xl px-3.5 min-[360px]:px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Sticky / Elevated 3D Storytelling Canvas */}
           <div className="lg:col-span-7">
-            <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-[#E2E2DF] bg-[#FAFAF8] dark:border-[#2A2A2A] dark:bg-[#080808] sm:h-80 lg:h-[420px]">
+            <div className="relative h-60 w-full overflow-hidden rounded-2xl border border-[#E2E2DF] bg-[#FAFAF8] shadow-[0_14px_38px_-20px_rgba(0,0,0,0.12)] dark:border-[#2A2A2A] dark:bg-[#080808] dark:shadow-[0_18px_48px_-24px_rgba(0,0,0,0.85)] min-[375px]:h-64 sm:h-80 lg:h-[420px]">
               {nearViewport && quality.mounted && (
                 <MathStoryCanvas
                   scrollProgressRef={scrollProgressRef}
@@ -126,9 +126,11 @@ export function MathStoryScene({
               )}
 
               {/* Subtle Sparse Equation Overlay Inside Visual Frame */}
-              <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-[#666666] dark:text-[#A1A1A1]">
-                <span>{chapters[activeIndex].title}</span>
-                <MathFormula latex={chapters[activeIndex].formula} />
+              <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#666666] dark:text-[#A1A1A1] sm:inset-x-4 sm:bottom-3 sm:text-xs">
+                <span className="font-medium">{chapters[activeIndex].title}</span>
+                <div className="max-w-full overflow-hidden">
+                  <MathFormula latex={chapters[activeIndex].formula} />
+                </div>
               </div>
             </div>
           </div>
