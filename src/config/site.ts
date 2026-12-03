@@ -2,57 +2,83 @@ export const siteConfig = {
   brand: {
     name: "MATHS WITH SD",
     shortName: "SD",
-    tagline: "It's about understanding how everything connects.",
-    closingMotto: "Think. Explore. Solve.",
-    storyLine: "Every problem has a story. Let's discover it.",
+    tagline: "Think. Explore. Solve.",
   },
   hero: {
-    headline: "MATHEMATICS IS NOT ABOUT MEMORIZING.",
-    subline: "It's about understanding how everything connects.",
-    primaryCta: "Explore Courses",
-    secondaryCta: "Meet Your Teacher",
+    headline: "Mathematics, Made Clear.",
+    subline:
+      "Concept-focused mathematics coaching for school boards and competitive examinations.",
+    primaryCta: "View Courses",
+    secondaryCta: "Meet Soumen Das",
   },
-  teacher: {
-    displayName: "SD",
-    title: "Mathematics Educator",
-    headline: "GOOD TEACHING CHANGES HOW YOU THINK.",
-    supportingLine:
-      "I don't just teach students how to solve a problem. I help them understand why it works.",
-    intro:
-      "Classes at Maths with SD start with a clear question: why does a result hold? Instead of rushing straight to formula sheets, students work through visual geometry, structured examples, and step-by-step reasoning across school boards and entrance papers.",
-    philosophy: [
+  storytelling: {
+    chapters: [
+      {
+        id: "geometry",
+        title: "Geometry",
+        caption: "Explore dimensions and shapes.",
+        formula: "V - E + F = 2",
+      },
+      {
+        id: "algebra",
+        title: "Algebra",
+        caption: "Find the patterns behind equations.",
+        formula: "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+      },
+      {
+        id: "calculus",
+        title: "Calculus",
+        caption: "Understand how quantities change.",
+        formula: "\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)",
+      },
+    ],
+  },
+  approach: {
+    heading: "How Classes Work",
+    intro: "Students learn why a method holds before applying formulas to exam problems.",
+    principles: [
       {
         title: "Concept Before Formula",
         description:
-          "Formulas are derived in class so students know where every result comes from and can rebuild it during an exam.",
+          "Every rule is derived in class so students understand the logic behind each step.",
       },
       {
-        title: "Board-Specific Teaching",
+        title: "Separate Board Batches",
         description:
-          "CISCE (ICSE & ISC), CBSE, and West Bengal Board papers test different depths and formats. Each track follows its own syllabus.",
+          "CISCE (ICSE & ISC), CBSE, and West Bengal Board syllabi differ and are taught separately.",
       },
       {
-        title: "Independent Problem Solving",
+        title: "Structured Problem Practice",
         description:
-          "Guided questions and counterexamples help students spot mistakes on their own instead of copying fixed solutions.",
+          "Guided questions train students to work through unfamiliar problems step by step.",
       },
     ],
+  },
+  teacher: {
+    name: "Soumen Das",
+    monogram: "SD",
+    portraitPath: "/assets/images/teacher/soumen-das.webp",
+    qualification: "B.Tech in Computer Science and Engineering",
+    university: "Jadavpur University",
+    headline: "Conceptual Understanding Over Memorization.",
+    philosophy:
+      "Every problem becomes approachable when the underlying idea is clear. Classes emphasize logical reasoning, step-by-step derivation, and independent problem-solving so students know why a method works rather than relying on memorized shortcuts.",
     profileRows: [
       {
+        label: "Name",
+        value: "Soumen Das",
+      },
+      {
+        label: "Qualification",
+        value: "B.Tech in Computer Science and Engineering, Jadavpur University",
+      },
+      {
         label: "Primary Focus",
-        value: "CISCE: ICSE (Classes 9 to 10) & ISC (Classes 11 to 12)",
+        value: "CISCE: ICSE (Classes 9–10) & ISC (Classes 11–12)",
       },
       {
-        label: "Additional Boards",
-        value: "CBSE, WBBSE & WBCHSE (where offered)",
-      },
-      {
-        label: "Competitive Tracks",
-        value: "WBJEE, JEE Main & JEE Advanced",
-      },
-      {
-        label: "Teaching Approach",
-        value: "Concept-driven lessons with structured practice",
+        label: "Boards & Exams",
+        value: "CBSE, WBBSE, WBCHSE (where offered), WBJEE, JEE Main & JEE Advanced",
       },
       {
         label: "Center Address",
@@ -71,7 +97,7 @@ export const siteConfig = {
     mapsUrl: "https://maps.app.goo.gl/NDDujnMbtyKHC6A48",
     mapsEmbedUrl: "https://www.google.com/maps?q=22.5993324,88.4253361&z=17&output=embed",
     enquiryNote:
-      "Reach out on WhatsApp with your class, board, and target exam to ask about current batches and schedules.",
+      "Message on WhatsApp with the student's class, board, and target exam for batch details.",
   },
 } as const;
 

@@ -1,101 +1,171 @@
 "use client";
 
-import { siteConfig } from "@/config/site";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 
-export function MeetSDScene() {
+gsap.registerPlugin(ScrollTrigger);
+
+export function MeetSDScene({ reducedMotion }: { reducedMotion: boolean }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const portraitWrapRef = useRef<HTMLDivElement>(null);
+  const portraitImgRef = useRef<HTMLImageElement>(null);
+  const detailsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    const portrait = portraitWrapRef.current;
+    const img = portraitImgRef.current;
+    const details = detailsRef.current;
+    if (!el || !portrait || !img || !details || reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      // Soft entrance as section enters viewport, keeping typography crisp
+      gsap.fromTo(
+        portrait,
+        { opacity: 0.35, y: 24, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            end: "top 35%",
+            scrub: 0.6,
+          },
+        }
+      );
+
+      // Gentle portrait fade-away & subtle parallax as visitor scrolls past
+      gsap.to(img, {
+        opacity: 0.42,
+        scale: 1.04,
+        y: -14,
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "bottom 55%",
+          end: "bottom top",
+          scrub: 0.6,
+        },
+      });
+
+      const revealBlocks = details.querySelectorAll("[data-sd-reveal]");
+      if (revealBlocks.length > 0) {
+        gsap.fromTo(
+          revealBlocks,
+          { opacity: 0.25, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: "power2.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 78%",
+              once: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
+  const whatsappHref = buildWhatsAppUrl(
+    "Hello Soumen Sir, I would like to enquire about mathematics classes at Maths with SD."
+  );
+
   return (
     <section
       id="meet-sd"
-      className="border-t border-[#E7E7E5] bg-[#FAFAF8] py-14 text-[#171717] dark:border-[#292929] dark:bg-[#111111] dark:text-[#F5F5F5] sm:py-24"
+      ref={sectionRef}
+      className="border-t border-[#E2E2DF] bg-[#FAFAF8] py-14 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] sm:py-22"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-14">
-          {/* Left Column: Compact on mobile, full studio card on desktop */}
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-4 rounded-2xl border border-[#E7E7E5] bg-[#FFFFFF] p-4 dark:border-[#292929] dark:bg-[#080808] lg:flex-col lg:justify-center lg:p-8 lg:text-center lg:aspect-square">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#E7E7E5] font-display text-xl font-semibold tracking-wider dark:border-[#292929] lg:h-24 lg:w-24 lg:text-3xl">
-                SD
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+          {/* Portrait with soft lighting vignette and continuous GSAP fade-in / fade-away */}
+          <div ref={portraitWrapRef} className="lg:col-span-4">
+            <div className="overflow-hidden rounded-2xl border border-[#E2E2DF] bg-[#F0F0EE] dark:border-[#2A2A2A] dark:bg-[#171717]">
+              <div className="relative aspect-[4/4] w-full overflow-hidden bg-[#171717]">
+                <img
+                  ref={portraitImgRef}
+                  src={siteConfig.teacher.portraitPath}
+                  alt={siteConfig.teacher.name}
+                  width={620}
+                  height={643}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top will-change-transform"
+                />
+                {/* Soft cinematic edge vignette keeping portrait grounded in both themes */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#F0F0EE] via-transparent to-black/15 dark:from-[#171717] dark:to-black/25"
+                />
               </div>
-              <div className="lg:mt-4">
-                <p className="font-display text-base font-semibold tracking-tight lg:text-lg">
-                  {siteConfig.brand.name}
-                </p>
-                <p className="mt-0.5 text-xs text-[#686868] dark:text-[#A1A1A1]">
-                  {siteConfig.teacher.title} &bull; {siteConfig.contact.shortLocation}
-                </p>
-              </div>
-            </div>
 
-            <div className="mt-3 grid grid-cols-2 gap-3 lg:mt-4 lg:gap-4">
-              <div className="group overflow-hidden rounded-xl border border-[#E7E7E5] dark:border-[#292929]">
-                <img
-                  src="/assets/images/classroom/math-study-mobile.webp"
-                  alt="Student studying mathematics"
-                  className="aspect-[16/10] w-full object-cover grayscale transition-transform duration-500 group-hover:scale-[1.03] lg:aspect-[3/2]"
-                  loading="lazy"
-                />
-              </div>
-              <div className="group overflow-hidden rounded-xl border border-[#E7E7E5] dark:border-[#292929]">
-                <img
-                  src="/assets/images/classroom/lecture-hall.webp"
-                  alt="Mathematics classroom session"
-                  className="aspect-[16/10] w-full object-cover grayscale transition-transform duration-500 group-hover:scale-[1.03] lg:aspect-[3/2]"
-                  loading="lazy"
-                />
+              {/* Verified identity stays crisp and readable at all scroll positions */}
+              <div className="px-5 pt-3 pb-5">
+                <h2 className="font-display text-lg font-semibold text-[#171717] dark:text-[#F5F5F5]">
+                  {siteConfig.teacher.name}
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-[#666666] dark:text-[#A1A1A1]">
+                  {siteConfig.teacher.qualification}
+                  <br />
+                  {siteConfig.teacher.university}
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Right Column */}
-          <div className="lg:col-span-7">
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#686868] dark:text-[#A1A1A1]">
-              03 / Meet SD
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-semibold leading-tight tracking-[-0.025em] sm:mt-3 sm:text-5xl">
-              {siteConfig.teacher.headline}
-            </h2>
-            <p className="mt-3 max-w-2xl font-display text-base font-medium leading-snug text-[#171717] dark:text-[#F5F5F5] sm:mt-4 sm:text-xl">
-              &ldquo;{siteConfig.teacher.supportingLine}&rdquo;
-            </p>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#686868] dark:text-[#A1A1A1] sm:text-base">
-              {siteConfig.teacher.intro}
-            </p>
-
-            {/* Three Concise Teaching Principles */}
-            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
-              {siteConfig.teacher.philosophy.map((item) => (
-                <div
-                  key={item.title}
-                  className="border-t border-[#E7E7E5] pt-3 dark:border-[#292929]"
-                >
-                  <h3 className="font-display text-sm font-semibold">{item.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#686868] dark:text-[#A1A1A1]">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
+          {/* Editorial Teacher Philosophy & Verified Profile */}
+          <div ref={detailsRef} className="lg:col-span-8">
+            <div data-sd-reveal>
+              <h3 className="font-display text-2xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl">
+                {siteConfig.teacher.headline}
+              </h3>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#666666] dark:text-[#A1A1A1] sm:text-base">
+                {siteConfig.teacher.philosophy}
+              </p>
             </div>
 
-            {/* Clean Aligned Overview */}
-            <div className="mt-8 rounded-2xl border border-[#E7E7E5] bg-[#FFFFFF] p-5 dark:border-[#292929] dark:bg-[#080808] sm:p-6">
-              <p className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-[#686868] dark:text-[#A1A1A1]">
-                Teaching Overview
-              </p>
-              <dl className="divide-y divide-[#E7E7E5] dark:divide-[#292929]">
-                {siteConfig.teacher.profileRows.map((row) => (
-                  <div
-                    key={row.label}
-                    className="grid grid-cols-1 gap-0.5 py-2.5 first:pt-1 last:pb-1 sm:grid-cols-[165px_1fr] sm:items-baseline sm:gap-6 sm:py-3"
-                  >
-                    <dt className="text-xs font-medium text-[#686868] dark:text-[#A1A1A1]">
-                      {row.label}
-                    </dt>
-                    <dd className="text-sm font-medium text-[#171717] dark:text-[#F5F5F5]">
-                      {row.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+            <dl
+              data-sd-reveal
+              className="mt-7 divide-y divide-[#E2E2DF] border-t border-b border-[#E2E2DF] dark:divide-[#2A2A2A] dark:border-[#2A2A2A]"
+            >
+              {siteConfig.teacher.profileRows.map((row) => (
+                <div
+                  key={row.label}
+                  className="grid grid-cols-1 gap-0.5 py-3 sm:grid-cols-[150px_1fr] sm:items-baseline sm:gap-6"
+                >
+                  <dt className="text-xs font-medium text-[#666666] dark:text-[#A1A1A1]">
+                    {row.label}
+                  </dt>
+                  <dd className="text-sm font-medium text-[#171717] dark:text-[#F5F5F5]">
+                    {row.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div data-sd-reveal className="mt-6">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#171717] px-6 py-2.5 text-xs font-medium text-[#FAFAF8] transition-opacity hover:opacity-88 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:bg-[#F5F5F5] dark:text-[#080808] dark:focus-visible:outline-[#F5F5F5]"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Message on WhatsApp</span>
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

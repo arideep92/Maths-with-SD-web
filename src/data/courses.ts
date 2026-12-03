@@ -12,7 +12,6 @@ export interface CourseItem {
   availabilityNote?: string;
   summary: string;
   syllabusFocus: string[];
-  differentiation: string;
 }
 
 export const courses: CourseItem[] = [
@@ -26,14 +25,11 @@ export const courses: CourseItem[] = [
     board: "CISCE",
     isPrimaryFocus: true,
     summary:
-      "Core CISCE focus across ICSE (9–10) and ISC (11–12), building theorem fluency and clean working steps.",
+      "Core focus across ICSE (9–10) and ISC (11–12), aligned to CISCE theorem proofs and step marking.",
     syllabusFocus: [
-      "ICSE (9–10): Commercial arithmetic, algebra, matrices, circle theorems, trigonometry, and mensuration",
-      "ISC (11–12): Functions, complex numbers, conics, calculus, differential equations, vectors, and 3D geometry",
-      "Section A compulsory breadth and Section B/C board paper alignment",
+      "ICSE (9–10): Commercial arithmetic, algebra, matrices, circle theorems, trigonometry, mensuration",
+      "ISC (11–12): Functions, complex numbers, conics, calculus, vectors, 3D geometry, probability",
     ],
-    differentiation:
-      "Follows the CISCE syllabus and step-marking structure separately from NCERT and state boards.",
   },
   {
     id: "cbse-9-12",
@@ -44,14 +40,11 @@ export const courses: CourseItem[] = [
     classes: "Classes 9 to 12",
     board: "CBSE",
     summary:
-      "NCERT concepts, Exemplar problems, assertion-reason questions, and case studies for Classes 9 to 12.",
+      "Follows the NCERT syllabus, Exemplar problems, assertion-reason questions, and case studies.",
     syllabusFocus: [
-      "Classes 9–10: Number systems, polynomials, triangles, trigonometry, and case-study sets",
-      "Classes 11–12: Calculus, algebra, linear programming, vectors, and 3D geometry",
-      "Competency-based NCERT Exemplar practice",
+      "Classes 9–10: Real numbers, polynomials, triangles, trigonometry, statistics",
+      "Classes 11–12: Calculus, algebra, vectors, 3D geometry, linear programming",
     ],
-    differentiation:
-      "Structured strictly around the CBSE NCERT curriculum separately from CISCE.",
   },
   {
     id: "wbbse-9-10",
@@ -62,14 +55,11 @@ export const courses: CourseItem[] = [
     classes: "Classes 9 to 10",
     board: "WBBSE",
     summary:
-      "Madhyamik preparation centered on Ganit Prakash theorem proofs, riders, constructions, and arithmetic.",
+      "Madhyamik preparation following Ganit Prakash arithmetic, geometry theorems, and constructions.",
     syllabusFocus: [
-      "Simple and compound interest, partnership arithmetic",
-      "Madhyamik geometric theorems, riders, and compass constructions",
-      "Mensuration (sphere, cone, cylinder) and trigonometry",
+      "Interest, partnership arithmetic, and algebraic problems",
+      "Madhyamik geometric theorems, riders, mensuration, and trigonometry",
     ],
-    differentiation:
-      "Focused directly on WBBSE Madhyamik marking rules and theorem proofs.",
   },
   {
     id: "wbchse-11-12",
@@ -81,14 +71,11 @@ export const courses: CourseItem[] = [
     board: "WBCHSE",
     availabilityNote: "Offered subject to confirmed batch availability.",
     summary:
-      "Higher Secondary syllabus covering classical algebra, coordinate geometry, calculus, vectors, and probability.",
+      "Higher Secondary mathematics covering algebra, coordinate geometry, calculus, and vectors.",
     syllabusFocus: [
-      "Classical algebra, trigonometry, and coordinate geometry",
-      "Limits, differentiation, and definite integration",
-      "Vectors, 3D geometry, and probability",
+      "Algebra, trigonometry, and coordinate geometry",
+      "Limits, differentiation, integration, vectors, and probability",
     ],
-    differentiation:
-      "Follows the West Bengal Council of Higher Secondary Education curriculum.",
   },
   {
     id: "wbjee-math",
@@ -99,14 +86,11 @@ export const courses: CourseItem[] = [
     classes: "Classes 11–12 & Aspirants",
     board: "WBJEE",
     summary:
-      "Speed and accuracy training tailored for Category I, II, and III MCQs in the 100-mark WBJEE paper.",
+      "Objective speed and accuracy practice for Category I, II, and III MCQs in the WBJEE paper.",
     syllabusFocus: [
-      "Category I, II, and multi-correct Category III strategy",
-      "High-weightage calculus, matrices, conics, and complex numbers",
-      "Timed 120-minute pacing across 75 questions",
+      "Calculus, matrices, conics, and complex numbers",
+      "Timed strategy across 75 questions in 120 minutes",
     ],
-    differentiation:
-      "Trains fast objective solving distinct from descriptive board exams.",
   },
   {
     id: "jee-main",
@@ -117,14 +101,11 @@ export const courses: CourseItem[] = [
     classes: "Classes 11–12 & Aspirants",
     board: "JEE Main",
     summary:
-      "NTA single-choice and numerical-value problem solving connecting concepts across chapters.",
+      "Single-choice and numerical-value practice combining ideas across multiple Class 11–12 topics.",
     syllabusFocus: [
-      "Single-choice and numerical-value accuracy",
-      "Vector-3D, definite integrals, sequences, and probability",
-      "Multi-chapter algebra and calculus synthesis",
+      "Mixed-chapter algebra, calculus, vectors, and 3D geometry",
+      "Numerical accuracy and problem-selection discipline",
     ],
-    differentiation:
-      "Targets mixed-topic problems beyond standard school textbook exercises.",
   },
   {
     id: "jee-advanced",
@@ -136,13 +117,10 @@ export const courses: CourseItem[] = [
     board: "JEE Advanced",
     availabilityNote: "Offered subject to actual batch availability.",
     summary:
-      "Deep analytical sessions on non-routine problems, inequalities, functional equations, and multi-correct logic.",
+      "Analytical problem-solving sessions on non-routine questions and multi-correct logic.",
     syllabusFocus: [
-      "Non-routine inequalities, functional equations, and conics",
+      "Inequalities, functional equations, conics, and multi-concept calculus",
       "Matrix-match, paragraph, and multi-correct reasoning",
-      "First-principles problem decomposition",
     ],
-    differentiation:
-      "Focused purely on non-standard analytical problems rather than routine drills.",
   },
 ];
