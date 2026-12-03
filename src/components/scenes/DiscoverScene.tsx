@@ -106,26 +106,26 @@ export function DiscoverScene({
     <section
       id="discover"
       ref={sectionRef}
-      className="border-t border-black/[0.08] bg-[#FFFFFF] py-24 text-[#111111] dark:border-white/[0.08] dark:bg-[#050505] dark:text-[#F5F5F5] sm:py-32"
+      className="border-t border-black/[0.10] bg-[#FFFFFF] py-24 text-[#111111] dark:border-white/[0.12] dark:bg-[#050505] dark:text-[#F5F5F5] sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#6E6E73] dark:text-[#98989D]">
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#777777] dark:text-[#929292]">
             01 / Discover
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.025em] sm:text-5xl">
             How Ideas Connect Across Topics.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
-            Scroll through the four pillars below or pick a topic to see how geometry, algebra,
+          <p className="mt-4 text-base leading-relaxed text-[#777777] dark:text-[#929292]">
+            Scroll through the four pillars below or select a chapter to see how geometry, algebra,
             calculus, and vectors fit together.
           </p>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
-          {/* Sticky 3D Viewport (lazy mounted near viewport) */}
+          {/* Sticky 3D Viewport */}
           <div className="lg:sticky lg:top-24 lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-black/[0.08] bg-[#F5F5F5] dark:border-white/[0.1] dark:bg-[#141414] sm:aspect-square">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-black/[0.10] bg-[#F5F5F7] dark:border-white/[0.12] dark:bg-[#141414] sm:aspect-square">
               {nearViewport ? (
                 <DiscoverCanvas
                   progressRef={progressRef}
@@ -137,7 +137,7 @@ export function DiscoverScene({
                 <div className="h-full w-full" aria-hidden="true" />
               )}
 
-              <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-3 rounded-xl border border-black/[0.08] bg-white/90 px-3.5 py-2 backdrop-blur-md dark:border-white/[0.12] dark:bg-[#050505]/90">
+              <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-3 rounded-xl border border-black/[0.10] bg-white/90 px-3.5 py-2 backdrop-blur-md dark:border-white/[0.12] dark:bg-[#1C1C1E]/90">
                 <img
                   src="/assets/posters/golden-spiral-poster.webp"
                   alt=""
@@ -146,7 +146,7 @@ export function DiscoverScene({
                   loading="lazy"
                 />
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-wider text-[#6E6E73] dark:text-[#98989D]">
+                  <p className="text-[10px] font-medium uppercase tracking-wider text-[#777777] dark:text-[#929292]">
                     Chapter {CHAPTERS[activeChapter].step}
                   </p>
                   <p className="font-display text-xs font-semibold">
@@ -158,7 +158,7 @@ export function DiscoverScene({
           </div>
 
           {/* Editorial Concept List */}
-          <div className="divide-y divide-black/[0.08] dark:divide-white/[0.1] lg:col-span-6">
+          <div className="divide-y divide-black/[0.10] dark:divide-white/[0.12] lg:col-span-6">
             {CHAPTERS.map((ch, idx) => {
               const isActive = idx === activeChapter;
               return (
@@ -172,7 +172,7 @@ export function DiscoverScene({
                   }}
                   className="block w-full py-7 text-left transition-colors first:pt-0 last:pb-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] dark:focus-visible:outline-[#F5F5F5]"
                 >
-                  <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.18em] text-[#6E6E73] dark:text-[#98989D]">
+                  <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.18em] text-[#777777] dark:text-[#929292]">
                     <span>
                       {ch.step} &bull; {ch.tag}
                     </span>
@@ -189,12 +189,12 @@ export function DiscoverScene({
                     className={`mt-2.5 font-display text-2xl font-semibold tracking-tight transition-colors ${
                       isActive
                         ? "text-[#111111] dark:text-[#F5F5F5]"
-                        : "text-[#6E6E73] dark:text-[#98989D]"
+                        : "text-[#777777] dark:text-[#929292]"
                     }`}
                   >
                     {ch.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#6E6E73] dark:text-[#98989D] sm:text-base">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#777777] dark:text-[#929292] sm:text-base">
                     {ch.description}
                   </p>
 

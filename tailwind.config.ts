@@ -12,11 +12,12 @@ const config: Config = {
       colors: {
         obsidian: "#050505",
         darkSurface: "#141414",
-        lightSurface: "#F5F5F5",
+        darkElevated: "#1C1C1E",
+        lightSurface: "#F5F5F7",
         inkDark: "#F5F5F5",
         inkLight: "#111111",
-        mutedDark: "#98989D",
-        mutedLight: "#6E6E73",
+        mutedDark: "#929292",
+        mutedLight: "#777777",
       },
       fontFamily: {
         display: ["var(--font-space-grotesk)", "var(--font-inter)", "system-ui", "sans-serif"],

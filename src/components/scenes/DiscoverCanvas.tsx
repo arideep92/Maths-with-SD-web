@@ -45,23 +45,28 @@ function MorphingCore({
     }
   });
 
-  const wireColor = isDark ? "#E5E5EA" : "#2C2C2E";
-  const coreColor = isDark ? "#1C1C1E" : "#D1D1D6";
-  const ringColor = isDark ? "#8E8E93" : "#6E6E73";
+  const wireColor = isDark ? "#E5E5EA" : "#111111";
+  const coreColor = isDark ? "#1C1C1E" : "#27272A";
+  const ringColor = isDark ? "#929292" : "#3F3F46";
 
   return (
     <group ref={groupRef}>
       <mesh ref={mesh1Ref}>
         <octahedronGeometry args={[1.22, 0]} />
-        <meshStandardMaterial color={wireColor} wireframe transparent opacity={0.45} />
+        <meshStandardMaterial
+          color={wireColor}
+          wireframe
+          transparent
+          opacity={isDark ? 0.45 : 0.6}
+        />
       </mesh>
       <mesh ref={mesh2Ref}>
         <torusKnotGeometry args={[0.7, 0.18, 96, 16]} />
-        <meshStandardMaterial color={coreColor} metalness={0.7} roughness={0.28} />
+        <meshStandardMaterial color={coreColor} metalness={0.65} roughness={0.28} />
       </mesh>
       <mesh ref={ringRef} rotation={[Math.PI / 3, 0, 0]}>
         <torusGeometry args={[1.72, 0.02, 16, 80]} />
-        <meshStandardMaterial color={ringColor} transparent opacity={0.55} />
+        <meshStandardMaterial color={ringColor} transparent opacity={isDark ? 0.55 : 0.65} />
       </mesh>
     </group>
   );

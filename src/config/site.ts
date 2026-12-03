@@ -2,16 +2,24 @@ export const siteConfig = {
   brand: {
     name: "MATHS WITH SD",
     shortName: "SD",
-    tagline: "Don't memorize mathematics. Understand it.",
+    tagline: "It's about understanding how everything connects.",
     closingMotto: "Think. Explore. Solve.",
     storyLine: "Every problem has a story. Let's discover it.",
+  },
+  hero: {
+    headline: "MATHEMATICS IS NOT ABOUT MEMORIZING.",
+    subline: "It's about understanding how everything connects.",
+    primaryCta: "Explore Courses",
+    secondaryCta: "Meet Your Teacher",
   },
   teacher: {
     displayName: "SD",
     title: "Mathematics Educator",
-    headline: "MATHS SHOULD MAKE SENSE. NOT JUST BE MEMORIZED.",
+    headline: "GOOD TEACHING CHANGES HOW YOU THINK.",
+    supportingLine:
+      "I don't just teach students how to solve a problem. I help them understand why it works.",
     intro:
-      "Classes at Maths with SD start with a simple question: why does this rule hold? Instead of rushing straight to formula sheets, students work through diagrams, examples, and step-by-step reasoning across school boards and entrance papers.",
+      "Classes at Maths with SD start with a clear question: why does a result hold? Instead of rushing straight to formula sheets, students work through visual geometry, structured examples, and step-by-step reasoning across school boards and entrance papers.",
     philosophy: [
       {
         title: "Concept Before Formula",
@@ -21,7 +29,7 @@ export const siteConfig = {
       {
         title: "Board-Specific Teaching",
         description:
-          "ICSE, ISC, CBSE, and West Bengal Board papers test different depths and formats. Each batch follows its own board syllabus.",
+          "CISCE (ICSE & ISC), CBSE, and West Bengal Board papers test different depths and formats. Each track follows its own syllabus.",
       },
       {
         title: "Independent Problem Solving",

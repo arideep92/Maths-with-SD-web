@@ -10,16 +10,20 @@ interface HeroUniverseProps {
   reducedMotion: boolean;
   dpr: [number, number];
   theme: ThemeMode;
+  isMobile: boolean;
+  touchOffsetRef: React.MutableRefObject<{ x: number; y: number }>;
 }
 
 function ParticleField({
   count,
   reducedMotion,
   color,
+  opacity,
 }: {
   count: number;
   reducedMotion: boolean;
   color: string;
+  opacity: number;
 }) {
   const pointsRef = useRef<THREE.Points>(null);
 
@@ -28,10 +32,10 @@ function ParticleField({
     for (let i = 0; i < count; i++) {
       const theta = ((i * 137.508) % 360) * (Math.PI / 180);
       const phi = Math.acos(1 - 2 * ((i + 0.5) / count));
-      const r = 3.2 + ((i * 19) % 100) * 0.055;
+      const r = 3.0 + ((i * 19) % 100) * 0.05;
       arr[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      arr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.75;
-      arr[i * 3 + 2] = r * Math.cos(phi) - 1.5;
+      arr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.72;
+      arr[i * 3 + 2] = r * Math.cos(phi) - 1.4;
     }
     return arr;
   }, [count]);
@@ -39,7 +43,7 @@ function ParticleField({
   useFrame((state, delta) => {
     if (!pointsRef.current || reducedMotion) return;
     pointsRef.current.rotation.y += delta * 0.03;
-    pointsRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.12) * 0.06;
+    pointsRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.12) * 0.05;
   });
 
   return (
@@ -47,79 +51,158 @@ function ParticleField({
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial color={color} size={0.035} transparent opacity={0.45} sizeAttenuation />
+      <pointsMaterial color={color} size={0.036} transparent opacity={opacity} sizeAttenuation />
     </points>
   );
 }
 
-function EditorialSolids({
+function ArmillarySculpture({
   reducedMotion,
   isDark,
+  isMobile,
+  touchOffsetRef,
 }: {
   reducedMotion: boolean;
   isDark: boolean;
+  isMobile: boolean;
+  touchOffsetRef: React.MutableRefObject<{ x: number; y: number }>;
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const icoRef = useRef<THREE.Mesh>(null);
-  const torusRef = useRef<THREE.Mesh>(null);
-  const octRef = useRef<THREE.Mesh>(null);
+  const coreRef = useRef<THREE.Mesh>(null);
+  const ringOuterRef = useRef<THREE.Mesh>(null);
+  const ringInnerRef = useRef<THREE.Mesh>(null);
+  const sat1Ref = useRef<THREE.Mesh>(null);
+  const sat2Ref = useRef<THREE.Mesh>(null);
 
   useFrame((state, delta) => {
     if (!groupRef.current) return;
     const t = state.clock.elapsedTime;
-    const targetX = state.pointer.x * 0.16;
-    const targetY = state.pointer.y * 0.12;
+    const targetX = (state.pointer.x + touchOffsetRef.current.x) * 0.2;
+    const targetY = (state.pointer.y + touchOffsetRef.current.y) * 0.15;
 
-    groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetX, 0.04);
-    groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, -targetY, 0.04);
+    groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetX, 0.05);
+    groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, -targetY, 0.05);
 
     if (reducedMotion) return;
 
     if (icoRef.current) {
-      icoRef.current.rotation.y += delta * 0.16;
-      icoRef.current.rotation.x += delta * 0.08;
-      icoRef.current.position.y = Math.sin(t * 0.65) * 0.08;
+      icoRef.current.rotation.y += delta * 0.15;
+      icoRef.current.rotation.x += delta * 0.07;
+      icoRef.current.position.y = Math.sin(t * 0.65) * 0.06;
     }
-    if (torusRef.current) {
-      torusRef.current.rotation.x = 0.72 + Math.sin(t * 0.35) * 0.14;
-      torusRef.current.rotation.z += delta * 0.12;
+    if (coreRef.current) {
+      coreRef.current.rotation.y -= delta * 0.22;
+      coreRef.current.rotation.z += delta * 0.09;
     }
-    if (octRef.current) {
-      octRef.current.rotation.y -= delta * 0.2;
-      octRef.current.position.y = 1.15 + Math.cos(t * 0.85) * 0.1;
+    if (ringOuterRef.current) {
+      ringOuterRef.current.rotation.x = 1.05 + Math.sin(t * 0.35) * 0.12;
+      ringOuterRef.current.rotation.z += delta * 0.14;
+    }
+    if (ringInnerRef.current) {
+      ringInnerRef.current.rotation.y = 0.6 + Math.cos(t * 0.3) * 0.15;
+      ringInnerRef.current.rotation.z -= delta * 0.18;
+    }
+    if (sat1Ref.current) {
+      sat1Ref.current.position.set(
+        Math.cos(t * 0.55) * 2.15,
+        Math.sin(t * 0.55) * 0.75,
+        Math.sin(t * 0.55) * 0.9
+      );
+      sat1Ref.current.rotation.y += delta * 0.4;
+    }
+    if (sat2Ref.current) {
+      sat2Ref.current.position.set(
+        Math.cos(t * 0.4 + Math.PI) * 1.95,
+        Math.sin(t * 0.4 + Math.PI) * -0.85,
+        Math.cos(t * 0.4) * 0.7
+      );
+      sat2Ref.current.rotation.x += delta * 0.35;
     }
   });
 
-  const wirePrimary = isDark ? "#E5E5EA" : "#2C2C2E";
-  const coreColor = isDark ? "#141414" : "#E5E5EA";
-  const ringColor = isDark ? "#8E8E93" : "#6E6E73";
+  const wirePrimary = isDark ? "#E5E5EA" : "#111111";
+  const coreColor = isDark ? "#1C1C1E" : "#27272A";
+  const ringOuterColor = isDark ? "#929292" : "#3F3F46";
+  const ringInnerColor = isDark ? "#D4D4D8" : "#18181B";
+
+  const scale = isMobile ? 0.68 : 0.84;
 
   return (
-    <group ref={groupRef}>
+    <group ref={groupRef} scale={scale} position={[0, 0.08, 0]}>
+      {/* Outer geodesic wireframe */}
       <mesh ref={icoRef}>
-        <icosahedronGeometry args={[1.15, 0]} />
-        <meshStandardMaterial color={wirePrimary} wireframe transparent opacity={0.42} />
+        <icosahedronGeometry args={[1.18, 0]} />
+        <meshStandardMaterial
+          color={wirePrimary}
+          wireframe
+          transparent
+          opacity={isDark ? 0.38 : 0.52}
+        />
       </mesh>
 
-      <mesh scale={0.58}>
-        <icosahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial color={coreColor} metalness={0.65} roughness={0.32} />
+      {/* Inner sculpted metallic core */}
+      <mesh ref={coreRef} scale={0.62}>
+        <dodecahedronGeometry args={[1, 0]} />
+        <meshStandardMaterial
+          color={coreColor}
+          metalness={isDark ? 0.72 : 0.55}
+          roughness={isDark ? 0.28 : 0.35}
+        />
       </mesh>
 
-      <mesh ref={torusRef} rotation={[0.72, 0.2, 0]}>
-        <torusGeometry args={[1.88, 0.016, 16, 96]} />
-        <meshStandardMaterial color={ringColor} transparent opacity={0.55} />
+      {/* Primary armillary ring */}
+      <mesh ref={ringOuterRef} rotation={[1.05, 0.25, 0]}>
+        <torusGeometry args={[1.68, 0.014, 16, 110]} />
+        <meshStandardMaterial
+          color={ringOuterColor}
+          transparent
+          opacity={isDark ? 0.55 : 0.65}
+        />
       </mesh>
 
-      <mesh ref={octRef} position={[1.85, 1.15, -0.7]} scale={0.42}>
+      {/* Secondary tilted precision ring */}
+      <mesh ref={ringInnerRef} rotation={[0.45, 0.6, 0.3]}>
+        <torusGeometry args={[1.42, 0.01, 16, 96]} />
+        <meshStandardMaterial
+          color={ringInnerColor}
+          transparent
+          opacity={isDark ? 0.35 : 0.45}
+        />
+      </mesh>
+
+      {/* Orbiting geometric satellites */}
+      <mesh ref={sat1Ref} position={[2.15, 0.4, 0]} scale={0.22}>
         <octahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial color={wirePrimary} wireframe transparent opacity={0.35} />
+        <meshStandardMaterial
+          color={wirePrimary}
+          wireframe
+          transparent
+          opacity={isDark ? 0.55 : 0.65}
+        />
+      </mesh>
+
+      <mesh ref={sat2Ref} position={[-1.95, -0.5, 0]} scale={0.2}>
+        <tetrahedronGeometry args={[1, 0]} />
+        <meshStandardMaterial
+          color={ringOuterColor}
+          wireframe
+          transparent
+          opacity={isDark ? 0.55 : 0.65}
+        />
       </mesh>
     </group>
   );
 }
 
-export function HeroCanvas({ particleCount, reducedMotion, dpr, theme }: HeroUniverseProps) {
+export function HeroCanvas({
+  particleCount,
+  reducedMotion,
+  dpr,
+  theme,
+  isMobile,
+  touchOffsetRef,
+}: HeroUniverseProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
   const [contextLost, setContextLost] = useState(false);
@@ -147,7 +230,7 @@ export function HeroCanvas({ particleCount, reducedMotion, dpr, theme }: HeroUni
       <Canvas
         dpr={dpr}
         frameloop={inView && !reducedMotion ? "always" : "demand"}
-        camera={{ position: [0, 0, 5.6], fov: 46 }}
+        camera={{ position: [0, 0, 5.8], fov: 44 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener("webglcontextlost", (e) => {
@@ -156,15 +239,21 @@ export function HeroCanvas({ particleCount, reducedMotion, dpr, theme }: HeroUni
           });
         }}
       >
-        <ambientLight intensity={isDark ? 0.65 : 1.15} />
-        <directionalLight position={[4, 5, 5]} intensity={isDark ? 1.5 : 1.2} color="#FFFFFF" />
-        <directionalLight position={[-4, -3, 3]} intensity={0.6} color="#A1A1A6" />
+        <ambientLight intensity={isDark ? 0.7 : 1.05} />
+        <directionalLight position={[5, 6, 5]} intensity={isDark ? 1.6 : 1.35} color="#FFFFFF" />
+        <directionalLight position={[-4, -3, 3]} intensity={0.75} color="#929292" />
         <ParticleField
           count={particleCount}
           reducedMotion={reducedMotion}
-          color={isDark ? "#A1A1A6" : "#6E6E73"}
+          color={isDark ? "#929292" : "#52525B"}
+          opacity={isDark ? 0.45 : 0.5}
         />
-        <EditorialSolids reducedMotion={reducedMotion} isDark={isDark} />
+        <ArmillarySculpture
+          reducedMotion={reducedMotion}
+          isDark={isDark}
+          isMobile={isMobile}
+          touchOffsetRef={touchOffsetRef}
+        />
       </Canvas>
     </div>
   );
