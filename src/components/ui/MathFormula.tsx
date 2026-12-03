@@ -1,0 +1,32 @@
+"use client";
+
+import { useMemo } from "react";
+import katex from "katex";
+
+interface MathFormulaProps {
+  latex: string;
+  display?: boolean;
+  className?: string;
+}
+
+export function MathFormula({ latex, display = false, className = "" }: MathFormulaProps) {
+  const html = useMemo(() => {
+    try {
+      return katex.renderToString(latex, {
+        displayMode: display,
+        throwOnError: false,
+        strict: false,
+      });
+    } catch {
+      return latex;
+    }
+  }, [latex, display]);
+
+  return (
+    <span
+      className={className}
+      dangerouslySetInnerHTML={{ __html: html }}
+      aria-label={latex}
+    />
+  );
+}
