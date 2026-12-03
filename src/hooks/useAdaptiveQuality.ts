@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 export interface AdaptiveQuality {
+  mounted: boolean;
   reducedMotion: boolean;
   saveData: boolean;
   isMobile: boolean;
@@ -12,19 +13,20 @@ export interface AdaptiveQuality {
 }
 
 export function useAdaptiveQuality(): AdaptiveQuality {
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
   const [saveData, setSaveData] = useState(false);
-  const [isMobile, setIsMobile] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotion = () => setReducedMotion(mq.matches);
-    updateMotion();
-    mq.addEventListener("change", updateMotion);
+    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const widthMq = window.matchMedia("(max-width: 767px)");
 
-    const checkWidth = () => setIsMobile(window.innerWidth < 768);
-    checkWidth();
-    window.addEventListener("resize", checkWidth, { passive: true });
+    const updateMotion = () => setReducedMotion(motionMq.matches);
+    const updateWidth = () => setIsMobile(widthMq.matches);
+
+    updateMotion();
+    updateWidth();
 
     const nav = navigator as Navigator & {
       connection?: { saveData?: boolean };
@@ -33,18 +35,24 @@ export function useAdaptiveQuality(): AdaptiveQuality {
       setSaveData(true);
     }
 
+    setMounted(true);
+
+    motionMq.addEventListener("change", updateMotion);
+    widthMq.addEventListener("change", updateWidth);
+
     return () => {
-      mq.removeEventListener("change", updateMotion);
-      window.removeEventListener("resize", checkWidth);
+      motionMq.removeEventListener("change", updateMotion);
+      widthMq.removeEventListener("change", updateWidth);
     };
   }, []);
 
   return {
+    mounted,
     reducedMotion,
     saveData,
     isMobile,
     dpr: isMobile ? [1, 1.5] : [1, 2],
-    particleCount: reducedMotion ? 60 : isMobile ? 160 : 320,
-    enableHeavy3D: !reducedMotion && !saveData,
+    particleCount: reducedMotion ? 60 : isMobile ? 160 : 280,
+    enableHeavy3D: mounted && !reducedMotion && !saveData,
   };
 }

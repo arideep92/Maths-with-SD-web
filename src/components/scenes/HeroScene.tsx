@@ -1,7 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { MathFormula } from "@/components/ui/MathFormula";
 import { siteConfig } from "@/config/site";
@@ -26,6 +26,9 @@ export function HeroScene({
   quality: AdaptiveQuality;
   theme: ThemeMode;
 }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
   const videoSrc = quality.isMobile
     ? "/assets/videos/hero/hero-mobile.mp4"
     : "/assets/videos/hero/hero-desktop.mp4";
@@ -33,48 +36,69 @@ export function HeroScene({
     ? "/assets/posters/hero-mobile-poster.webp"
     : "/assets/posters/hero-desktop-poster.webp";
 
+  useEffect(() => {
+    const el = sectionRef.current;
+    const vid = videoRef.current;
+    if (!el || !vid || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [quality.enableHeavy3D, videoSrc]);
+
   return (
     <section
       id="hero"
+      ref={sectionRef}
       className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden bg-[#FFFFFF] pt-24 pb-10 text-[#111111] dark:bg-[#050505] dark:text-[#F5F5F5]"
     >
-      {/* Subtle monochrome motion texture */}
-      <div className="pointer-events-none absolute inset-0 z-0">
+      {/* Subtle monochrome motion texture: poster on SSR/lite, single compressed MP4 only after mount */}
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         {quality.enableHeavy3D ? (
           <video
+            ref={videoRef}
             key={videoSrc}
             autoPlay
             muted
             loop
             playsInline
+            preload="metadata"
             poster={posterSrc}
             className="h-full w-full object-cover opacity-[0.07] grayscale invert dark:opacity-[0.18] dark:invert-0"
           >
-            {!quality.isMobile && (
-              <source src="/assets/videos/hero/hero-desktop.webm" type="video/webm" />
-            )}
             <source src={videoSrc} type="video/mp4" />
           </video>
         ) : (
           <img
             src={posterSrc}
-            alt="Geometric mathematical tessellation"
+            alt=""
             className="h-full w-full object-cover opacity-[0.07] grayscale invert dark:opacity-[0.18] dark:invert-0"
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/40 to-white dark:from-[#050505]/85 dark:via-[#050505]/45 dark:to-[#050505]" />
       </div>
 
-      {/* Restrained Monochrome 3D Sculpture */}
-      <HeroCanvas
-        particleCount={quality.particleCount}
-        reducedMotion={quality.reducedMotion}
-        dpr={quality.dpr}
-        theme={theme}
-      />
+      {/* Restrained Monochrome 3D Sculpture (mounted post-hydration when motion is allowed) */}
+      {quality.mounted && (
+        <HeroCanvas
+          particleCount={quality.particleCount}
+          reducedMotion={quality.reducedMotion}
+          dpr={quality.dpr}
+          theme={theme}
+        />
+      )}
 
       {/* Quiet Editorial Mathematical Expressions on Larger Viewports */}
-      <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block">
+      <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block" aria-hidden="true">
         {EQUATION_BADGES.map((eq, idx) => (
           <div
             key={idx}
@@ -92,45 +116,30 @@ export function HeroScene({
         </p>
       </div>
 
-      {/* Center Keynote Typography */}
+      {/* Center Keynote Typography (visible immediately on SSR for fast LCP) */}
       <div className="relative z-30 mx-auto my-auto flex max-w-4xl flex-col items-center px-4 text-center sm:px-6">
-        <motion.h1
-          initial={quality.reducedMotion ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="font-display text-4xl font-semibold leading-[1.04] tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F5] sm:text-6xl lg:text-7xl"
-        >
+        <h1 className="font-display text-4xl font-semibold leading-[1.04] tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F5] sm:text-6xl lg:text-7xl">
           THE WORLD RUNS ON MATHEMATICS.
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={quality.reducedMotion ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.12 }}
-          className="mt-6 max-w-xl text-base leading-relaxed text-[#6E6E73] dark:text-[#98989D] sm:text-xl"
-        >
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-[#6E6E73] dark:text-[#98989D] sm:text-xl">
           {siteConfig.brand.tagline} {siteConfig.brand.storyLine}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={quality.reducedMotion ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.22 }}
-          className="mt-10 flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center"
-        >
+        <div className="mt-10 flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <a
             href="#courses"
-            className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#111111] px-7 py-3 text-sm font-medium text-[#FFFFFF] transition-opacity hover:opacity-85 dark:bg-[#F5F5F5] dark:text-[#050505]"
+            className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#111111] px-7 py-3 text-sm font-medium text-[#FFFFFF] transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] dark:bg-[#F5F5F5] dark:text-[#050505] dark:focus-visible:outline-[#F5F5F5]"
           >
             Explore Courses
           </a>
           <a
             href="#admissions"
-            className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-black/[0.15] bg-white/60 px-7 py-3 text-sm font-medium text-[#111111] backdrop-blur-md transition-colors hover:bg-[#F5F5F5] dark:border-white/[0.18] dark:bg-[#141414]/70 dark:text-[#F5F5F5] dark:hover:bg-[#141414]"
+            className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-black/[0.15] bg-white/60 px-7 py-3 text-sm font-medium text-[#111111] backdrop-blur-md transition-colors hover:bg-[#F5F5F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] dark:border-white/[0.18] dark:bg-[#141414]/70 dark:text-[#F5F5F5] dark:hover:bg-[#141414] dark:focus-visible:outline-[#F5F5F5]"
           >
             Admissions
           </a>
-        </motion.div>
+        </div>
       </div>
 
       {/* Minimal Scroll Cue */}
@@ -138,10 +147,10 @@ export function HeroScene({
         <a
           href="#discover"
           aria-label="Scroll to Discover"
-          className="inline-flex flex-col items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#6E6E73] transition-colors hover:text-[#111111] dark:text-[#98989D] dark:hover:text-[#F5F5F5]"
+          className="inline-flex flex-col items-center gap-1.5 rounded-md text-[11px] font-medium uppercase tracking-[0.2em] text-[#6E6E73] transition-colors hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] dark:text-[#98989D] dark:hover:text-[#F5F5F5] dark:focus-visible:outline-[#F5F5F5]"
         >
           <span>Discover</span>
-          <ArrowDown className="h-3.5 w-3.5" />
+          <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>
     </section>

@@ -14,19 +14,22 @@ export function MathFormula({ latex, display = false, className = "" }: MathForm
     try {
       return katex.renderToString(latex, {
         displayMode: display,
-        throwOnError: false,
+        throwOnError: true,
         strict: false,
       });
     } catch {
-      return latex;
+      return null;
     }
   }, [latex, display]);
+
+  if (html === null) {
+    return <span className={className}>{latex}</span>;
+  }
 
   return (
     <span
       className={className}
       dangerouslySetInnerHTML={{ __html: html }}
-      aria-label={latex}
     />
   );
 }

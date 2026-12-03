@@ -19,11 +19,11 @@ export function MathsWithSDApp() {
     <div className="relative min-h-screen w-full overflow-x-clip bg-[#FFFFFF] text-[#111111] dark:bg-[#050505] dark:text-[#F5F5F5]">
       <Navbar theme={theme} mounted={mounted} onToggleTheme={toggleTheme} />
 
-      <main>
+      <main id="main-content">
         <HeroScene quality={quality} theme={theme} />
         <DiscoverScene quality={quality} theme={theme} />
-        <UnderstandScene quality={quality} />
-        <MeetSDScene quality={quality} />
+        <UnderstandScene />
+        <MeetSDScene />
         <CoursesScene />
         <AdmissionsScene />
       </main>

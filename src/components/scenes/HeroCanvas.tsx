@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ThemeMode } from "@/hooks/useTheme";
@@ -120,14 +120,41 @@ function EditorialSolids({
 }
 
 export function HeroCanvas({ particleCount, reducedMotion, dpr, theme }: HeroUniverseProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
+  const [contextLost, setContextLost] = useState(false);
   const isDark = theme === "dark";
 
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  if (contextLost) return null;
+
   return (
-    <div className="touch-canvas-safe pointer-events-none absolute inset-0 z-10 sm:pointer-events-auto">
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className="touch-canvas-safe pointer-events-none absolute inset-0 z-10 sm:pointer-events-auto"
+    >
       <Canvas
         dpr={dpr}
+        frameloop={inView && !reducedMotion ? "always" : "demand"}
         camera={{ position: [0, 0, 5.6], fov: 46 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        onCreated={({ gl }) => {
+          gl.domElement.addEventListener("webglcontextlost", (e) => {
+            e.preventDefault();
+            setContextLost(true);
+          });
+        }}
       >
         <ambientLight intensity={isDark ? 0.65 : 1.15} />
         <directionalLight position={[4, 5, 5]} intensity={isDark ? 1.5 : 1.2} color="#FFFFFF" />

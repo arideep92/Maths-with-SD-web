@@ -8,55 +8,62 @@ export const siteConfig = {
   },
   teacher: {
     displayName: "SD",
-    title: "Mathematics Educator & Mentor",
+    title: "Mathematics Educator",
     headline: "MATHS SHOULD MAKE SENSE. NOT JUST BE MEMORIZED.",
-    portraitPath: "/assets/images/teacher/sd-studio-frame.webp",
-    portraitIsPlaceholder: true,
     intro:
-      "At Maths with SD, every theorem begins with a question: why does it work? Instead of rushing to formula sheets, sessions build visual intuition first—from geometric transformations in Class 9 to multivariable reasoning for ISC and competitive exams.",
+      "Classes at Maths with SD start with a simple question: why does this rule hold? Instead of rushing straight to formula sheets, students work through diagrams, examples, and step-by-step reasoning across school boards and entrance papers.",
     philosophy: [
       {
         title: "Concept Before Formula",
         description:
-          "Formulas are derived from first principles so students can reconstruct any step even under exam pressure.",
+          "Formulas are derived in class so students know where every result comes from and can rebuild it during an exam.",
       },
       {
-        title: "Board-Specific Precision",
+        title: "Board-Specific Teaching",
         description:
-          "ICSE, ISC, CBSE, and West Bengal Board papers demand distinct presentation styles and syllabus depth—never a one-size-fits-all script.",
+          "ICSE, ISC, CBSE, and West Bengal Board papers test different depths and formats. Each batch follows its own board syllabus.",
       },
       {
-        title: "Curiosity & Independent Thinking",
+        title: "Independent Problem Solving",
         description:
-          "Analytical discussion and visual counterexamples help students debug their own thinking rather than copying solved templates.",
+          "Guided questions and counterexamples help students spot mistakes on their own instead of copying fixed solutions.",
       },
     ],
-    // Leave unverified credentials explicitly flagged rather than fabricating degrees or years.
-    credentials: [
+    profileRows: [
       {
-        label: "Educational Qualifications",
-        value: "Verified academic credentials ready to be published here",
-        verified: false,
+        label: "Primary Focus",
+        value: "CISCE: ICSE (Classes 9 to 10) & ISC (Classes 11 to 12)",
       },
       {
-        label: "Teaching Experience",
-        value: "Verified teaching tenure & cohort milestones awaiting confirmation",
-        verified: false,
+        label: "Additional Boards",
+        value: "CBSE, WBBSE & WBCHSE (where offered)",
       },
       {
-        label: "Primary Specialization",
-        value: "ICSE & ISC Mathematics (Classes 9–12), plus CBSE, WBBSE, WBJEE & JEE",
-        verified: true,
+        label: "Competitive Tracks",
+        value: "WBJEE, JEE Main & JEE Advanced",
+      },
+      {
+        label: "Teaching Approach",
+        value: "Concept-driven lessons with structured practice",
+      },
+      {
+        label: "Center Address",
+        value:
+          "SA-14, Canal Side Rd, AG Block, Sector 2, Bidhannagar, Kolkata, West Bengal 700091",
       },
     ],
   },
   contact: {
-    // Set NEXT_PUBLIC_WHATSAPP_NUMBER (digits with country code, e.g. 9198XXXXXXXX) in .env.local
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
-    location: process.env.NEXT_PUBLIC_CONTACT_LOCATION ?? "Kolkata, West Bengal",
+    shortLocation: "Sector 2, Bidhannagar, Kolkata",
+    location:
+      process.env.NEXT_PUBLIC_CONTACT_LOCATION ||
+      "SA-14, Canal Side Rd, AG Block, Sector 2, Bidhannagar, Kolkata, West Bengal 700091",
+    mapsUrl: "https://maps.app.goo.gl/NDDujnMbtyKHC6A48",
+    mapsEmbedUrl: "https://www.google.com/maps?q=22.5993324,88.4253361&z=17&output=embed",
     enquiryNote:
-      "Batch schedules, seat availability, and fee structures are shared directly upon enquiry for each specific board and class.",
+      "Reach out on WhatsApp with your class, board, and target exam to ask about current batches and schedules.",
   },
 } as const;
 

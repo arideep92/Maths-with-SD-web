@@ -3,190 +3,146 @@ export type CourseCategory = "school" | "competitive";
 export interface CourseItem {
   id: string;
   category: CourseCategory;
+  shortLabel: string;
   badge: string;
   title: string;
   classes: string;
   board: string;
   isPrimaryFocus?: boolean;
   availabilityNote?: string;
+  summary: string;
   syllabusFocus: string[];
   differentiation: string;
 }
 
-export const courseCategories: {
-  id: CourseCategory;
-  label: string;
-  subtitle: string;
-}[] = [
-  {
-    id: "school",
-    label: "School Mathematics",
-    subtitle:
-      "Structured strictly by board syllabus—ICSE, ISC, CBSE, WBBSE, and WBCHSE are taught with dedicated paper patterns and proof standards.",
-  },
-  {
-    id: "competitive",
-    label: "Competitive Examinations",
-    subtitle:
-      "Focused on speed, multi-concept synthesis, elimination strategies, and objective rigor—distinct from school-board descriptive exams.",
-  },
-];
-
 export const courses: CourseItem[] = [
   {
-    id: "icse-9",
+    id: "cisce-9-12",
     category: "school",
-    badge: "Primary Focus • CISCE",
-    title: "ICSE Class 9 Mathematics",
-    classes: "Class 9",
-    board: "ICSE (CISCE)",
+    shortLabel: "ICSE & ISC (Classes 9 to 12)",
+    badge: "Primary Focus",
+    title: "ICSE & ISC Mathematics (Classes 9 to 12)",
+    classes: "Classes 9 to 12",
+    board: "CISCE",
     isPrimaryFocus: true,
+    summary:
+      "Dedicated CISCE preparation across ICSE (Classes 9 to 10) and ISC (Classes 11 to 12), building theorem fluency, clean working steps, and higher-secondary analytical depth.",
     syllabusFocus: [
-      "Compound Interest, Expansions & Factorisation",
-      "Congruent Triangles, Mid-point & Pythagoras Theorems",
-      "Coordinate Geometry, Trigonometrical Ratios & Mensuration",
+      "ICSE (Classes 9 to 10): Compound Interest, GST, Banking, Shares & Dividends, Algebra, Matrices, Triangle & Circle Theorems, Trigonometry, Mensuration, and Statistics",
+      "ISC (Classes 11 to 12): Relations & Functions, Complex Numbers, Permutations & Binomial, Conics, Limits, Calculus, Differential Equations, Matrices, Vectors, 3D Geometry & Probability",
+      "Full CISCE Section A compulsory coverage alongside Section B/C board paper practice",
     ],
     differentiation:
-      "Built around CISCE's proof-heavy geometry and commercial arithmetic depth rather than generic NCERT pacing.",
-  },
-  {
-    id: "icse-10",
-    category: "school",
-    badge: "Primary Focus • Board Exam",
-    title: "ICSE Class 10 Mathematics",
-    classes: "Class 10",
-    board: "ICSE (CISCE)",
-    isPrimaryFocus: true,
-    syllabusFocus: [
-      "GST, Banking, Shares & Dividends",
-      "Quadratic Equations, Ratio, Matrices & AP/GP",
-      "Similarity, Loci, Circle Theorems, Trigonometry & Ogives",
-    ],
-    differentiation:
-      "Explicitly trains CISCE Section A compulsory breadth and Section B step-marking accuracy.",
-  },
-  {
-    id: "isc-11",
-    category: "school",
-    badge: "Primary Focus • CISCE",
-    title: "ISC Class 11 Mathematics",
-    classes: "Class 11",
-    board: "ISC (CISCE)",
-    isPrimaryFocus: true,
-    syllabusFocus: [
-      "Sets, Relations, Functions & Complex Numbers",
-      "Permutations, Combinations, Binomial & Straight Lines",
-      "Limits, Derivatives, Conic Sections & 3D Coordinates",
-    ],
-    differentiation:
-      "Bridges the leap from Class 10 arithmetic to ISC's rigorous calculus and analytical geometry framework.",
-  },
-  {
-    id: "isc-12",
-    category: "school",
-    badge: "Primary Focus • Board Exam",
-    title: "ISC Class 12 Mathematics",
-    classes: "Class 12",
-    board: "ISC (CISCE)",
-    isPrimaryFocus: true,
-    syllabusFocus: [
-      "Inverse Trig, Determinants, Matrices & Continuity",
-      "Indefinite/Definite Integrals & Differential Equations",
-      "Vectors, 3D Lines/Planes, Bayes' Theorem & Linear Programming",
-    ],
-    differentiation:
-      "Aligned to ISC Section A (core) plus Section B/C pathways with clear board-level derivation discipline.",
+      "Follows the CISCE ICSE and ISC syllabi and step-by-step marking format separately from NCERT and state boards.",
   },
   {
     id: "cbse-9-12",
     category: "school",
+    shortLabel: "CBSE (Classes 9 to 12)",
     badge: "NCERT & Exemplar",
-    title: "CBSE Mathematics (Classes 9–12)",
-    classes: "Classes 9–12",
+    title: "CBSE Mathematics (Classes 9 to 12)",
+    classes: "Classes 9 to 12",
     board: "CBSE",
+    summary:
+      "Covers NCERT concepts, Exemplar problems, assertion-reason questions, and case-study formats separately for Classes 9 to 12.",
     syllabusFocus: [
-      "Classes 9–10: Real Numbers, Polynomials, Triangles & Case Studies",
-      "Classes 11–12: NCERT + Exemplar Calculus, Algebra & Vectors",
-      "Competency-based Assertion–Reason & Case-Study Training",
+      "Classes 9 to 10: Real Numbers, Polynomials, Triangles, Trigonometry, and Case Studies",
+      "Classes 11 to 12: NCERT and Exemplar Calculus, Algebra, Linear Programming, and Vectors",
+      "Competency-based Assertion-Reason and Case-Study Practice",
     ],
     differentiation:
-      "Follows CBSE's NCERT-first competency pattern—kept separate from CISCE commercial/matrix modules.",
+      "Follows the CBSE NCERT syllabus separately from CISCE commercial and matrix topics.",
   },
   {
     id: "wbbse-9-10",
     category: "school",
-    badge: "Madhyamik Track",
-    title: "WBBSE Classes 9–10",
-    classes: "Classes 9–10",
-    board: "WBBSE (Madhyamik)",
+    shortLabel: "WBBSE (Classes 9 to 10)",
+    badge: "Madhyamik",
+    title: "WBBSE Classes 9 to 10",
+    classes: "Classes 9 to 10",
+    board: "WBBSE",
+    summary:
+      "Dedicated Madhyamik preparation grounded in Ganit Prakash theorems, riders, constructions, and arithmetic methods.",
     syllabusFocus: [
-      "Arithmetic (Simple/Compound Interest & Partnership)",
-      "Madhyamik Geometric Theorems, Riders & Constructions",
-      "Mensuration (Sphere, Cone, Cylinder) & Trigonometry",
+      "Arithmetic: Simple and Compound Interest, Partnership",
+      "Madhyamik Geometric Theorems, Riders, and Constructions",
+      "Mensuration (Sphere, Cone, Cylinder) and Trigonometry",
     ],
     differentiation:
-      "Tailored to WBBSE Ganit Prakash theorem-proof requirements and Madhyamik marking conventions.",
+      "Taught specifically around WBBSE Madhyamik marking rules and theorem proofs.",
   },
   {
     id: "wbchse-11-12",
     category: "school",
-    badge: "HS Track • Where Offered",
-    title: "WBCHSE Classes 11–12",
-    classes: "Classes 11–12",
+    shortLabel: "WBCHSE (Classes 11 to 12)",
+    badge: "Where Offered",
+    title: "WBCHSE Classes 11 to 12",
+    classes: "Classes 11 to 12",
     board: "WBCHSE",
-    availabilityNote: "Offered subject to active batch availability",
+    availabilityNote: "Offered subject to active batch availability.",
+    summary:
+      "Higher Secondary mathematics covering classical algebra, coordinate geometry, calculus, vectors, and probability.",
     syllabusFocus: [
-      "Classical Algebra, Trigonometry & Coordinate Geometry",
-      "Calculus (Limits, Differentiation, Definite Integration)",
-      "Vectors, 3D Geometry & Probability",
+      "Classical Algebra, Trigonometry, and Coordinate Geometry",
+      "Calculus: Limits, Differentiation, and Definite Integration",
+      "Vectors, 3D Geometry, and Probability",
     ],
     differentiation:
-      "Follows West Bengal Council of Higher Secondary Education curriculum and semester/HS exam structure.",
+      "Follows the West Bengal Council of Higher Secondary Education curriculum.",
   },
   {
     id: "wbjee-math",
     category: "competitive",
-    badge: "Engineering Entrance",
+    shortLabel: "WBJEE Mathematics",
+    badge: "Entrance Exam",
     title: "WBJEE Mathematics",
-    classes: "Class 11–12 & Aspirants",
+    classes: "Classes 11 to 12 & Aspirants",
     board: "WBJEE",
+    summary:
+      "Objective speed and accuracy training tailored for the 100-mark WBJEE Mathematics paper across Category I, II, and III questions.",
     syllabusFocus: [
-      "Category I, II & Multi-correct Category III Question Strategy",
-      "High-yield Calculus, Matrices, Conics & Complex Numbers",
-      "100-mark Paper Speed & Negative-Marking Calibration",
+      "Category I, II, and Multi-Correct Category III Question Strategy",
+      "High-weightage Calculus, Matrices, Conics, and Complex Numbers",
+      "Timed 120-minute Paper Pacing and Option Checking",
     ],
     differentiation:
-      "Unlike school board proofs, WBJEE demands 75 questions in 120 minutes—trained via pattern recognition and rapid verification.",
+      "Trains fast problem solving for 75 MCQs in 120 minutes, distinct from school descriptive exams.",
   },
   {
     id: "jee-main",
     category: "competitive",
-    badge: "NTA Objective",
+    shortLabel: "JEE Main Mathematics",
+    badge: "Entrance Exam",
     title: "JEE Main Mathematics",
-    classes: "Class 11–12 & Aspirants",
+    classes: "Classes 11 to 12 & Aspirants",
     board: "JEE Main",
+    summary:
+      "Prepares students for NTA single-choice and numerical-value questions that combine ideas across multiple chapters.",
     syllabusFocus: [
-      "Single-Choice & Numerical Value Problem Solving",
-      "Vector-3D, Definite Integrals, Series & Probability",
-      "Cross-topic Algebra + Calculus Synthesis",
+      "Single-Choice and Numerical Value Problem Solving",
+      "Vector-3D, Definite Integrals, Sequences, and Probability",
+      "Mixed-Chapter Algebra and Calculus Practice",
     ],
     differentiation:
-      "Emphasizes multi-chapter connections and numerical precision beyond standard Class 11–12 textbook exercises.",
+      "Focuses on multi-topic problems and numerical accuracy beyond standard board textbooks.",
   },
   {
     id: "jee-advanced",
     category: "competitive",
+    shortLabel: "JEE Advanced Mathematics",
     badge: "Subject to Availability",
     title: "JEE Advanced Mathematics",
     classes: "Aspirants",
     board: "JEE Advanced",
-    availabilityNote: "Offered subject to actual batch availability",
+    availabilityNote: "Offered subject to actual batch availability.",
+    summary:
+      "Deep problem-solving sessions built around non-routine questions, inequalities, functional equations, and multi-correct logic.",
     syllabusFocus: [
-      "Non-routine Inequalities, Functional Equations & Conics",
-      "Matrix-Match, Paragraph & Multi-Correct Reasoning",
-      "Deep First-Principles Problem Decomposition",
+      "Non-routine Inequalities, Functional Equations, and Conics",
+      "Matrix-Match, Paragraph, and Multi-Correct Reasoning",
+      "Stepwise Problem Breakdown from First Principles",
     ],
     differentiation:
-      "Focused purely on unscripted mathematical insight and multi-step analytical proof construction.",
+      "Dedicated to non-standard analytical problems rather than routine exercises.",
   },
 ];

@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { MathFormula } from "@/components/ui/MathFormula";
-import type { AdaptiveQuality } from "@/hooks/useAdaptiveQuality";
 
 const TRANSFORMATION_STEPS = [
   {
@@ -14,21 +12,21 @@ const TRANSFORMATION_STEPS = [
   {
     label: "02. Complete the Square",
     latex: "f(x) = (x^2 - 6x + 9) - 9 + 5",
-    note: "Adding and subtracting (b/2)² = 9 preserves equality while exposing mirror symmetry.",
+    note: "Adding and subtracting (b/2)² = 9 keeps the expression balanced and exposes mirror symmetry.",
   },
   {
     label: "03. Vertex Form",
     latex: "f(x) = (x - 3)^2 - 4",
-    note: "Reveals the minimum value -4 at x = 3 and axis of symmetry x = 3.",
+    note: "Reads off the minimum value (-4) at x = 3 and the axis of symmetry at x = 3.",
   },
   {
     label: "04. Factored Form",
     latex: "f(x) = (x - 1)(x - 5)",
-    note: "Roots x = 1 and x = 5 emerge directly—without blind memorization.",
+    note: "The x-intercepts x = 1 and x = 5 appear directly without guessing.",
   },
 ];
 
-export function UnderstandScene({ quality }: { quality: AdaptiveQuality }) {
+export function UnderstandScene() {
   const [tangentX, setTangentX] = useState(1.1);
   const [stepIdx, setStepIdx] = useState(0);
 
@@ -64,26 +62,20 @@ export function UnderstandScene({ quality }: { quality: AdaptiveQuality }) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#6E6E73] dark:text-[#98989D]">
-            02 &mdash; Understand
+            02 / Understand
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.025em] sm:text-5xl">
-            From Visual Intuition to Algebraic Proof.
+            See Why a Rule Works.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
-            Move along the curve to inspect instantaneous slope, or step through an algebraic
-            transformation to see why every line holds.
+            Drag the point along the curve to watch how slope changes, or click through a quadratic
+            step by step to see why each line follows from the previous one.
           </p>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
           {/* Panel 1: Live Tangent */}
-          <motion.div
-            initial={quality.reducedMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="flex flex-col justify-between rounded-2xl border border-black/[0.08] bg-[#FFFFFF] p-6 dark:border-white/[0.1] dark:bg-[#050505] sm:p-8"
-          >
+          <div className="flex flex-col justify-between rounded-2xl border border-black/[0.08] bg-[#FFFFFF] p-6 dark:border-white/[0.1] dark:bg-[#050505] sm:p-8">
             <div>
               <div className="flex items-center justify-between text-xs text-[#6E6E73] dark:text-[#98989D]">
                 <span className="font-medium uppercase tracking-wider">Derivative Tangent</span>
@@ -93,13 +85,18 @@ export function UnderstandScene({ quality }: { quality: AdaptiveQuality }) {
                 Slope Along a Smooth Curve
               </h3>
               <p className="mt-1.5 text-sm text-[#6E6E73] dark:text-[#98989D]">
-                Observe how the tangent rotates as <MathFormula latex="f'(x)" /> crosses zero at
-                local peaks and valleys.
+                Notice how the tangent line levels out whenever <MathFormula latex="f'(x) = 0" /> at
+                a peak or valley.
               </p>
             </div>
 
             <div className="my-6 overflow-hidden rounded-xl border border-black/[0.07] bg-[#F5F5F5] p-3 dark:border-white/[0.08] dark:bg-[#141414]">
-              <svg viewBox={`0 0 ${width} ${height}`} className="h-auto w-full">
+              <svg
+                viewBox={`0 0 ${width} ${height}`}
+                role="img"
+                aria-label="Interactive curve showing the tangent line and slope at the selected x coordinate"
+                className="h-auto w-full"
+              >
                 <line
                   x1="0"
                   y1={toSvgY(0)}
@@ -160,16 +157,10 @@ export function UnderstandScene({ quality }: { quality: AdaptiveQuality }) {
                 className="mt-2.5 h-1.5 w-full cursor-pointer accent-[#111111] dark:accent-[#F5F5F5]"
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Panel 2: Equation Stepper */}
-          <motion.div
-            initial={quality.reducedMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="flex flex-col justify-between rounded-2xl border border-black/[0.08] bg-[#FFFFFF] p-6 dark:border-white/[0.1] dark:bg-[#050505] sm:p-8"
-          >
+          <div className="flex flex-col justify-between rounded-2xl border border-black/[0.08] bg-[#FFFFFF] p-6 dark:border-white/[0.1] dark:bg-[#050505] sm:p-8">
             <div>
               <span className="text-xs font-medium uppercase tracking-wider text-[#6E6E73] dark:text-[#98989D]">
                 Algebraic Equivalence
@@ -185,16 +176,27 @@ export function UnderstandScene({ quality }: { quality: AdaptiveQuality }) {
                     <button
                       key={st.label}
                       type="button"
+                      aria-expanded={active}
                       onClick={() => setStepIdx(idx)}
-                      className={`block w-full py-3.5 text-left transition-opacity ${
-                        active ? "opacity-100" : "opacity-55 hover:opacity-85"
-                      }`}
+                      className="block w-full py-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] dark:focus-visible:outline-[#F5F5F5]"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-medium uppercase tracking-wider text-[#6E6E73] dark:text-[#98989D]">
+                        <span
+                          className={`text-xs font-medium uppercase tracking-wider ${
+                            active
+                              ? "text-[#111111] dark:text-[#F5F5F5]"
+                              : "text-[#6E6E73] dark:text-[#98989D]"
+                          }`}
+                        >
                           {st.label}
                         </span>
-                        <span className="text-sm font-medium">
+                        <span
+                          className={`overflow-x-auto text-sm font-medium ${
+                            active
+                              ? "text-[#111111] dark:text-[#F5F5F5]"
+                              : "text-[#6E6E73] dark:text-[#98989D]"
+                          }`}
+                        >
                           <MathFormula latex={st.latex} />
                         </span>
                       </div>
@@ -212,15 +214,16 @@ export function UnderstandScene({ quality }: { quality: AdaptiveQuality }) {
             <div className="mt-6 flex items-center gap-3.5 border-t border-black/[0.08] pt-5 dark:border-white/[0.08]">
               <img
                 src="/assets/images/classroom/chalkboard-pure-math.webp"
-                alt="Handwritten pure mathematics equations on chalkboard"
+                alt="Handwritten mathematics equations on a chalkboard"
                 className="h-12 w-16 shrink-0 rounded-lg object-cover grayscale"
                 loading="lazy"
               />
               <p className="text-xs leading-relaxed text-[#6E6E73] dark:text-[#98989D]">
-                Built for deep clarity across ICSE, ISC, CBSE, WBBSE, WBJEE &amp; JEE.
+                Clear visual examples paired with rigorous written steps for school boards and
+                entrance exams.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

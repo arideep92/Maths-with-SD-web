@@ -57,6 +57,12 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-[#FFFFFF] text-[#111111] antialiased selection:bg-[#111111] selection:text-[#FFFFFF] dark:bg-[#050505] dark:text-[#F5F5F5] dark:selection:bg-[#F5F5F5] dark:selection:text-[#050505]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-[#111111] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white dark:focus:bg-[#F5F5F5] dark:focus:text-[#050505]"
+        >
+          Skip to main content
+        </a>
         {children}
       </body>
     </html>

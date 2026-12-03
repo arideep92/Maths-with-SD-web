@@ -28,8 +28,11 @@ export function ClosingScene() {
           aria-label="Footer Navigation"
           className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[#6E6E73] dark:text-[#98989D]"
         >
-          <a href="#hero" className="inline-flex items-center gap-1 hover:text-[#111111] dark:hover:text-[#F5F5F5]">
-            <ArrowUp className="h-3 w-3" />
+          <a
+            href="#hero"
+            className="inline-flex items-center gap-1 hover:text-[#111111] dark:hover:text-[#F5F5F5]"
+          >
+            <ArrowUp className="h-3 w-3" aria-hidden="true" />
             Top
           </a>
           <a href="#discover" className="hover:text-[#111111] dark:hover:text-[#F5F5F5]">
@@ -50,8 +53,8 @@ export function ClosingScene() {
         </nav>
 
         <p className="mt-8 text-[11px] text-[#6E6E73] dark:text-[#98989D]">
-          &copy; {new Date().getFullYear()} {siteConfig.brand.name}. ICSE, ISC, CBSE, WBBSE,
-          WBCHSE, WBJEE &amp; JEE Mathematics.
+          &copy; 2026 {siteConfig.brand.name}. ICSE, ISC, CBSE, WBBSE, WBCHSE, WBJEE &amp; JEE
+          Mathematics.
         </p>
       </div>
     </footer>
