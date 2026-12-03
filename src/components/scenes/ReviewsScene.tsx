@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { DepthCard } from "@/components/ui/DepthCard";
+import { MathGlyph } from "@/components/ui/MathGlyph";
 import { googleBusinessSummary, googleReviews } from "@/data/reviews";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -130,8 +131,12 @@ export function ReviewsScene({ reducedMotion }: { reducedMotion: boolean }) {
     <section
       id="reviews"
       ref={sectionRef}
-      className="border-t border-[#E2E2DF] bg-[#F0F0EE] py-12 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#171717] dark:text-[#F5F5F5] sm:py-22"
+      className="relative overflow-hidden border-t border-[#E2E2DF] bg-[#F0F0EE] py-12 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#171717] dark:text-[#F5F5F5] sm:py-22"
     >
+      <MathGlyph
+        variant="orbit"
+        className="pointer-events-none absolute right-2 top-2 h-16 w-16 text-[#777777]/10 dark:text-white/[0.07] md:right-8 md:top-8 md:h-36 md:w-36 md:text-[#777777]/15 md:dark:text-white/10"
+      />
       <div className="mx-auto max-w-5xl px-3.5 min-[360px]:px-4 sm:px-6">
         <div
           data-review-reveal
@@ -163,7 +168,7 @@ export function ReviewsScene({ reducedMotion }: { reducedMotion: boolean }) {
             rel="noopener noreferrer"
             className="group inline-flex min-h-[42px] items-center justify-center gap-1.5 self-start rounded-full border border-[#E2E2DF] bg-[#FAFAF8] px-4.5 py-2 text-xs font-medium text-[#171717] transition-colors hover:bg-[#E7E7E4] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] dark:hover:bg-[#222222] sm:self-end"
           >
-            <span>View on Google Maps</span>
+            <span>View All Reviews</span>
             <ArrowUpRight
               className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"

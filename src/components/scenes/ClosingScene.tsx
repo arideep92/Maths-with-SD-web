@@ -1,18 +1,22 @@
 "use client";
 
 import { siteConfig } from "@/config/site";
+import { MathGlyph } from "@/components/ui/MathGlyph";
 
 export function ClosingScene() {
   return (
     <footer className="border-t border-[#E2E2DF] bg-[#F0F0EE] py-10 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#171717] dark:text-[#F5F5F5] sm:py-12">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-3.5 text-center min-[360px]:px-4 sm:flex-row sm:px-6 sm:text-left">
-        <div>
-          <p className="font-display text-xs font-semibold tracking-[0.14em] uppercase">
-            {siteConfig.brand.name}
-          </p>
-          <p className="mt-1 text-xs text-[#666666] dark:text-[#A1A1A1]">
-            &copy; 2026 {siteConfig.brand.name}. {siteConfig.brand.tagline}
-          </p>
+        <div className="flex items-center gap-3">
+          <div>
+            <p className="font-display text-xs font-semibold tracking-[0.14em] uppercase">
+              {siteConfig.brand.name}
+            </p>
+            <p className="mt-1 text-xs text-[#666666] dark:text-[#A1A1A1]">
+              &copy; 2026 {siteConfig.brand.name}. {siteConfig.brand.tagline}
+            </p>
+          </div>
+          <MathGlyph variant="orbit" className="h-10 w-10 text-[#777777] dark:text-[#A1A1A1]" />
         </div>
 
         <nav

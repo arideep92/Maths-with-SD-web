@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DepthCard } from "@/components/ui/DepthCard";
 import { siteConfig } from "@/config/site";
+import { MathGlyph } from "@/components/ui/MathGlyph";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,21 +58,48 @@ export function ApproachScene({ reducedMotion }: { reducedMotion: boolean }) {
           </p>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-9 md:grid-cols-3 md:gap-5">
+        <div className="mt-5 divide-y divide-[#E2E2DF] border-y border-[#E2E2DF] md:hidden dark:divide-[#2A2A2A] dark:border-[#2A2A2A]">
+          {[
+            ["Conceptual Understanding", "Build clarity around the idea before using formulas."],
+            ["Step-by-Step Problem Solving", "Learn to approach and solve unfamiliar questions calmly."],
+            ["Board-Aligned Preparation", "Practise for the syllabus and exam format you are studying."],
+          ].map(([title, description], idx) => (
+            <div key={title} className="flex items-center gap-3 py-3.5">
+              <MathGlyph
+                variant={idx === 0 ? "polyhedron" : idx === 1 ? "graph" : "orbit"}
+                className="h-10 w-10 text-[#777777] dark:text-[#A1A1A1]"
+              />
+              <div>
+                <h3 className="font-display text-[15px] font-semibold">{title}</h3>
+                <p className="mt-1 text-[13px] leading-relaxed text-[#666666] dark:text-[#A1A1A1]">
+                  {description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden md:mt-9 md:grid md:grid-cols-3 md:gap-5">
           {siteConfig.approach.principles.map((item, idx) => (
             <div key={item.title} data-approach-item>
               <DepthCard
                 reducedMotion={reducedMotion}
                 tiltStrength={4}
-                className="h-full p-5 sm:p-6"
+                className="h-full p-4 md:p-6"
               >
-                <p className="font-display text-xs font-medium tracking-[0.14em] text-[#666666] dark:text-[#A1A1A1]">
-                  0{idx + 1}
-                </p>
-                <h3 className="mt-2.5 font-display text-base font-semibold sm:text-lg">
+                <div className="flex items-center justify-between">
+                  <p className="font-display text-xs font-medium tracking-[0.14em] text-[#666666] dark:text-[#A1A1A1]">
+                    0{idx + 1}
+                  </p>
+                  <MathGlyph
+                    variant={idx === 0 ? "polyhedron" : idx === 1 ? "graph" : "orbit"}
+                    className="h-12 w-12 text-[#777777] dark:text-[#A1A1A1]"
+                  />
+                </div>
+                <h3 className="font-display text-[15px] font-semibold md:mt-2.5 md:text-lg">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#666666] dark:text-[#A1A1A1]">
+                <p className="mt-1.5 text-[13px] leading-relaxed text-[#666666] md:mt-2 md:text-sm dark:text-[#A1A1A1]">
                   {item.description}
                 </p>
               </DepthCard>

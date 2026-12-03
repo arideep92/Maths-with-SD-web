@@ -5,18 +5,25 @@ import { useEffect, useState } from "react";
 export interface AdaptiveQuality {
   mounted: boolean;
   reducedMotion: boolean;
-  saveData: boolean;
   isMobile: boolean;
   dpr: [number, number];
   particleCount: number;
-  enableHeavy3D: boolean;
 }
 
 export function useAdaptiveQuality(): AdaptiveQuality {
   const [mounted, setMounted] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
-  const [saveData, setSaveData] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [lowPower, setLowPower] = useState(true);
+  const particleCount = reducedMotion
+    ? 24
+    : isMobile
+      ? lowPower
+        ? 18
+        : 32
+      : lowPower
+        ? 32
+        : 64;
 
   useEffect(() => {
     const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -29,11 +36,21 @@ export function useAdaptiveQuality(): AdaptiveQuality {
     updateWidth();
 
     const nav = navigator as Navigator & {
-      connection?: { saveData?: boolean };
+      connection?: { saveData?: boolean; effectiveType?: string };
+      deviceMemory?: number;
     };
-    if (nav.connection?.saveData) {
-      setSaveData(true);
-    }
+    const lowBandwidth =
+      nav.connection?.effectiveType === "slow-2g" ||
+      nav.connection?.effectiveType === "2g";
+    setLowPower(
+      Boolean(
+        nav.connection?.saveData ||
+          lowBandwidth ||
+          (nav.deviceMemory !== undefined && nav.deviceMemory <= 4) ||
+          (navigator.hardwareConcurrency !== undefined &&
+            navigator.hardwareConcurrency <= 4)
+      )
+    );
 
     setMounted(true);
 
@@ -49,10 +66,8 @@ export function useAdaptiveQuality(): AdaptiveQuality {
   return {
     mounted,
     reducedMotion,
-    saveData,
     isMobile,
-    dpr: isMobile ? [1, 1.25] : [1, 2],
-    particleCount: reducedMotion ? 45 : isMobile ? 90 : 260,
-    enableHeavy3D: mounted && !reducedMotion && !saveData,
+    dpr: lowPower ? [1, 1.05] : isMobile ? [1, 1.1] : [1, 1.25],
+    particleCount,
   };
 }

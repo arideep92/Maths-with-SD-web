@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ThemeMode } from "@/hooks/useTheme";
+import { WebGLBoundary } from "@/components/ui/WebGLBoundary";
 
 interface HeroUniverseProps {
   particleCount: number;
@@ -28,75 +29,67 @@ function ParticleField({
   accentColor: string;
   isDark: boolean;
 }) {
-  const mainRef = useRef<THREE.Points>(null);
-  const accentRef = useRef<THREE.Points>(null);
+  const pointsRef = useRef<THREE.Points>(null);
 
-  const { mainPositions, accentPositions } = useMemo(() => {
-    const accentCount = Math.max(12, Math.floor(count * 0.25));
-    const mainCount = Math.max(24, count - accentCount);
-    const mainArr = new Float32Array(mainCount * 3);
-    const accentArr = new Float32Array(accentCount * 3);
+  const { positions, colors } = useMemo(() => {
+    const accentCount = Math.max(6, Math.floor(count * 0.2));
+    const mainCount = Math.max(12, count - accentCount);
+    const positions = new Float32Array((mainCount + accentCount) * 3);
+    const colors = new Float32Array(positions.length);
+    const primary = new THREE.Color(primaryColor);
+    const accent = new THREE.Color(accentColor);
 
     for (let i = 0; i < mainCount; i++) {
       const theta = ((i * 137.508) % 360) * (Math.PI / 180);
       const phi = Math.acos(1 - 2 * ((i + 0.5) / mainCount));
       const r = 2.45 + ((i * 19) % 100) * 0.04;
-      mainArr[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      mainArr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.84;
-      mainArr[i * 3 + 2] = r * Math.cos(phi) - 0.55;
+      const offset = i * 3;
+      positions[offset] = r * Math.sin(phi) * Math.cos(theta);
+      positions[offset + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.84;
+      positions[offset + 2] = r * Math.cos(phi) - 0.55;
+      colors[offset] = primary.r;
+      colors[offset + 1] = primary.g;
+      colors[offset + 2] = primary.b;
     }
 
     for (let i = 0; i < accentCount; i++) {
       const theta = ((i * 222.492) % 360) * (Math.PI / 180);
       const phi = Math.acos(1 - 2 * ((i + 0.5) / accentCount));
       const r = 2.15 + ((i * 29) % 100) * 0.032;
-      accentArr[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      accentArr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.9;
-      accentArr[i * 3 + 2] = r * Math.cos(phi) - 0.3;
+      const offset = (mainCount + i) * 3;
+      positions[offset] = r * Math.sin(phi) * Math.cos(theta);
+      positions[offset + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.9;
+      positions[offset + 2] = r * Math.cos(phi) - 0.3;
+      colors[offset] = accent.r;
+      colors[offset + 1] = accent.g;
+      colors[offset + 2] = accent.b;
     }
 
-    return { mainPositions: mainArr, accentPositions: accentArr };
-  }, [count]);
+    return { positions, colors };
+  }, [accentColor, count, primaryColor]);
 
   useFrame((_, delta) => {
-    if (reducedMotion) return;
-    if (mainRef.current) {
-      mainRef.current.rotation.y += delta * 0.028;
-      mainRef.current.rotation.x += delta * 0.008;
-    }
-    if (accentRef.current) {
-      accentRef.current.rotation.y -= delta * 0.022;
-      accentRef.current.rotation.z += delta * 0.01;
+    if (!reducedMotion && pointsRef.current) {
+      pointsRef.current.rotation.y += delta * 0.024;
+      pointsRef.current.rotation.x += delta * 0.008;
     }
   });
 
   return (
-    <>
-      <points ref={mainRef}>
+    <points ref={pointsRef}>
         <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[mainPositions, 3]} />
+          <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+          <bufferAttribute attach="attributes-color" args={[colors, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          color={primaryColor}
-          size={0.034}
+          vertexColors
+          size={0.038}
           transparent
-          opacity={isDark ? 0.62 : 0.45}
+          opacity={isDark ? 0.68 : 0.5}
           sizeAttenuation
+          depthWrite={false}
         />
-      </points>
-      <points ref={accentRef}>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[accentPositions, 3]} />
-        </bufferGeometry>
-        <pointsMaterial
-          color={accentColor}
-          size={0.044}
-          transparent
-          opacity={isDark ? 0.72 : 0.52}
-          sizeAttenuation
-        />
-      </points>
-    </>
+    </points>
   );
 }
 
@@ -117,7 +110,7 @@ function MathematicalCurve({
 
   const geometry = useMemo(() => {
     const pts: THREE.Vector3[] = [];
-    const steps = isMobile ? 64 : 120;
+    const steps = isMobile ? 48 : 80;
     for (let i = 0; i <= steps; i++) {
       const t = (i / steps) * Math.PI * 2;
       const x = Math.sin(t) * 1.54 + Math.cos(2 * t) * 0.22;
@@ -126,7 +119,7 @@ function MathematicalCurve({
       pts.push(new THREE.Vector3(x, y, z));
     }
     const curve = new THREE.CatmullRomCurve3(pts, true);
-    return new THREE.TubeGeometry(curve, isMobile ? 64 : 120, 0.01, 8, true);
+    return new THREE.TubeGeometry(curve, steps, 0.01, 6, true);
   }, [isMobile]);
 
   useEffect(() => {
@@ -167,6 +160,7 @@ function VertexNodesAndRays({
   isDark: boolean;
   isMobile: boolean;
 }) {
+  const nodesRef = useRef<THREE.InstancedMesh>(null);
   const { vertices, rayGeo } = useMemo(() => {
     const geo = new THREE.IcosahedronGeometry(radius, 0);
     const pos = geo.getAttribute("position");
@@ -187,21 +181,37 @@ function VertexNodesAndRays({
     return { vertices: unique, rayGeo: rays };
   }, [radius]);
 
+  useEffect(() => {
+    const nodes = nodesRef.current;
+    if (!nodes) return;
+
+    const transform = new THREE.Object3D();
+    vertices.forEach((vertex, index) => {
+      transform.position.copy(vertex);
+      transform.scale.setScalar(isMobile ? 0.032 : 0.036);
+      transform.updateMatrix();
+      nodes.setMatrixAt(index, transform.matrix);
+    });
+    nodes.instanceMatrix.needsUpdate = true;
+    nodes.computeBoundingSphere();
+  }, [isMobile, vertices]);
+
   useEffect(() => () => rayGeo.dispose(), [rayGeo]);
 
   return (
     <group>
-      {vertices.map((pos, idx) => (
-        <mesh key={idx} position={[pos.x, pos.y, pos.z]}>
-          <sphereGeometry args={[isMobile ? 0.032 : 0.036, 10, 10]} />
-          <meshStandardMaterial
-            color={nodeColor}
-            emissive={nodeColor}
-            emissiveIntensity={isDark ? 0.95 : 0.35}
-            roughness={0.2}
-          />
-        </mesh>
-      ))}
+      <instancedMesh
+        ref={nodesRef}
+        args={[undefined, undefined, vertices.length]}
+      >
+        <sphereGeometry args={[1, 8, 8]} />
+        <meshBasicMaterial
+          color={nodeColor}
+          transparent
+          opacity={isDark ? 0.9 : 0.68}
+          depthWrite={false}
+        />
+      </instancedMesh>
       <lineSegments geometry={rayGeo}>
         <lineBasicMaterial
           color={rayColor}
@@ -264,7 +274,7 @@ function MathematicalOrrery({
     if (!reducedMotion) {
       const targetCamX = Math.sin(t * 0.24) * 0.14 + (isMobile ? 0 : state.pointer.x * 0.16);
       const targetCamY = Math.cos(t * 0.2) * 0.1 + (isMobile ? 0 : state.pointer.y * 0.1);
-      const targetCamZ = 5.25 - scrollP * 0.85;
+      const targetCamZ = (isMobile ? 4.55 : 5.25) - scrollP * 0.85;
       state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetCamX, 0.04);
       state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetCamY, 0.04);
       state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetCamZ, 0.05);
@@ -294,7 +304,7 @@ function MathematicalOrrery({
       ring2Ref.current.rotation.y = 0.62 + Math.cos(t * 0.34) * 0.18;
       ring2Ref.current.rotation.z -= delta * 0.2;
     }
-    if (!isMobile && outerHaloRef.current) {
+    if (outerHaloRef.current) {
       outerHaloRef.current.rotation.y += delta * 0.11;
       outerHaloRef.current.rotation.x = -0.35 + Math.sin(t * 0.28) * 0.12;
     }
@@ -314,7 +324,7 @@ function MathematicalOrrery({
         Math.cos(t * 0.44) * 0.58
       );
     }
-    if (!isMobile && sat2Ref.current) {
+    if (sat2Ref.current) {
       sat2Ref.current.position.set(
         Math.cos(t * 0.46 + Math.PI) * 1.82,
         Math.sin(t * 0.46 + Math.PI) * -0.82,
@@ -325,34 +335,32 @@ function MathematicalOrrery({
     }
   });
 
-  // High-contrast icy cyan / crisp silver palette in Dark; crisp cobalt-slate in Light
-  const wirePrimary = isDark ? "#E2E8F0" : "#0F172A";
-  const cyanHighlight = isDark ? "#38BDF8" : "#0284C7";
-  const icyBlue = isDark ? "#7DD3FC" : "#0369A1";
-  const coreColor = isDark ? "#1E293B" : "#DCE3EC";
-  const coreEmissive = isDark ? "#0C4A6E" : "#CBD5E1";
-  const ringColor1 = isDark ? "#38BDF8" : "#334155";
-  const ringColor2 = isDark ? "#CBD5E1" : "#0F172A";
+  const wirePrimary = isDark ? "#D4D4D4" : "#171717";
+  const highlight = isDark ? "#F5F5F5" : "#404040";
+  const silver = isDark ? "#A3A3A3" : "#525252";
+  const coreColor = isDark ? "#404040" : "#D4D4D4";
+  const coreEmissive = isDark ? "#262626" : "#A3A3A3";
+  const ringColor1 = isDark ? "#A3A3A3" : "#404040";
+  const ringColor2 = isDark ? "#737373" : "#262626";
 
   return (
-    <group ref={groupRef} scale={isMobile ? 0.95 : 1.13}>
+    <group ref={groupRef} scale={isMobile ? 1.08 : 1.13}>
       {/* Outer Polyhedral Wireframe + Glowing Vertex Nodes & Interior Connecting Rays */}
       <group ref={icoGroupRef}>
         <mesh>
           <icosahedronGeometry args={[1.26, 0]} />
-          <meshStandardMaterial
+          <meshBasicMaterial
             color={wirePrimary}
-            emissive={isDark ? "#1E3A8A" : "#000000"}
-            emissiveIntensity={isDark ? 0.35 : 0}
             wireframe
             transparent
             opacity={isDark ? 0.62 : 0.68}
+            depthWrite={false}
           />
         </mesh>
         <VertexNodesAndRays
           radius={1.26}
-          nodeColor={icyBlue}
-          rayColor={cyanHighlight}
+          nodeColor={highlight}
+          rayColor={silver}
           isDark={isDark}
           isMobile={isMobile}
         />
@@ -361,13 +369,12 @@ function MathematicalOrrery({
       {/* Nested Wireframe Dual Octahedron */}
       <mesh ref={innerWireRef} scale={0.86}>
         <octahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial
-          color={cyanHighlight}
-          emissive={cyanHighlight}
-          emissiveIntensity={isDark ? 0.4 : 0.1}
+        <meshBasicMaterial
+          color={silver}
           wireframe
           transparent
           opacity={isDark ? 0.46 : 0.44}
+          depthWrite={false}
         />
       </mesh>
 
@@ -377,94 +384,114 @@ function MathematicalOrrery({
         <meshStandardMaterial
           color={coreColor}
           emissive={coreEmissive}
-          emissiveIntensity={isDark ? 0.45 : 0.15}
-          metalness={isDark ? 0.78 : 0.35}
-          roughness={isDark ? 0.22 : 0.36}
+          emissiveIntensity={isDark ? 0.16 : 0.08}
+          metalness={isDark ? 0.58 : 0.3}
+          roughness={isDark ? 0.3 : 0.42}
         />
       </mesh>
 
       {/* Harmonic Space Curve Ribbon */}
       <MathematicalCurve
         reducedMotion={reducedMotion}
-        color={icyBlue}
-        emissive={cyanHighlight}
-        opacity={isDark ? 0.56 : 0.42}
+        color={silver}
+        emissive={highlight}
+        opacity={isDark ? 0.42 : 0.38}
         isMobile={isMobile}
       />
 
       {/* Primary & Secondary Equatorial Orbital Rings */}
       <mesh ref={ring1Ref} rotation={[1.05, 0.25, 0]}>
-        <torusGeometry args={[1.74, 0.017, 14, isMobile ? 60 : 108]} />
-        <meshStandardMaterial
+        <torusGeometry args={[1.74, 0.017, 8, isMobile ? 42 : 72]} />
+        <meshBasicMaterial
           color={ringColor1}
-          emissive={cyanHighlight}
-          emissiveIntensity={isDark ? 0.45 : 0.08}
           transparent
           opacity={isDark ? 0.78 : 0.62}
+          depthWrite={false}
         />
       </mesh>
 
       <mesh ref={ring2Ref} rotation={[0.45, 0.62, 0.2]}>
-        <torusGeometry args={[1.44, 0.012, 12, isMobile ? 52 : 96]} />
-        <meshStandardMaterial
+        <torusGeometry args={[1.44, 0.012, 7, isMobile ? 36 : 60]} />
+        <meshBasicMaterial
           color={ringColor2}
           transparent
           opacity={isDark ? 0.58 : 0.48}
+          depthWrite={false}
         />
       </mesh>
 
-      {/* Outer Inclined Meridian Hoop (Desktop Only) */}
-      {!isMobile && (
-        <mesh ref={outerHaloRef} rotation={[-0.35, 0.4, 0.15]}>
-          <torusGeometry args={[2.06, 0.008, 10, 120]} />
-          <meshStandardMaterial
-            color={icyBlue}
-            emissive={cyanHighlight}
-            emissiveIntensity={isDark ? 0.3 : 0}
-            transparent
-            opacity={isDark ? 0.35 : 0.26}
-          />
-        </mesh>
-      )}
+      {/* Outer Inclined Meridian Hoop */}
+      <mesh ref={outerHaloRef} rotation={[-0.35, 0.4, 0.15]}>
+        <torusGeometry args={[2.06, 0.008, 6, isMobile ? 48 : 72]} />
+        <meshBasicMaterial
+          color={silver}
+          transparent
+          opacity={isDark ? 0.28 : 0.2}
+          depthWrite={false}
+        />
+      </mesh>
 
       {/* Orbiting Satellites */}
       <mesh ref={sat1Ref} position={[1.94, 0.4, 0]} scale={0.21}>
         <octahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial
-          color={icyBlue}
-          emissive={cyanHighlight}
-          emissiveIntensity={isDark ? 0.5 : 0.1}
+        <meshBasicMaterial
+          color={silver}
           wireframe
           transparent
           opacity={0.82}
+          depthWrite={false}
         />
       </mesh>
 
       <mesh ref={sphereSatRef} position={[-1.4, 0.7, 0.3]}>
-        <sphereGeometry args={[0.115, 18, 18]} />
-        <meshStandardMaterial
-          color={isDark ? "#BAE6FD" : "#1E293B"}
-          emissive={cyanHighlight}
-          emissiveIntensity={isDark ? 0.45 : 0.05}
-          metalness={0.55}
-          roughness={0.22}
+        <sphereGeometry args={[0.115, 10, 10]} />
+        <meshBasicMaterial
+          color={isDark ? "#E5E5E5" : "#262626"}
           transparent
           opacity={0.92}
+          depthWrite={false}
         />
       </mesh>
 
-      {!isMobile && (
-        <mesh ref={sat2Ref} position={[-1.82, -0.5, 0]} scale={0.19}>
-          <tetrahedronGeometry args={[1, 0]} />
-          <meshStandardMaterial
-            color={wirePrimary}
-            wireframe
-            transparent
-            opacity={0.75}
-          />
-        </mesh>
-      )}
+      <mesh ref={sat2Ref} position={[-1.82, -0.5, 0]} scale={0.19}>
+        <tetrahedronGeometry args={[1, 0]} />
+        <meshBasicMaterial
+          color={wirePrimary}
+          wireframe
+          transparent
+          opacity={isMobile ? 0.55 : 0.75}
+          depthWrite={false}
+        />
+      </mesh>
     </group>
+  );
+}
+
+function HeroCanvasFallback() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative flex h-full w-full items-center justify-center"
+    >
+      <div className="relative aspect-square h-[72%] max-h-[330px]">
+        <div className="absolute inset-[8%] rounded-full border border-white/10" />
+        <div className="absolute inset-[18%] rounded-full border border-white/40 [transform:rotateX(68deg)_rotateZ(24deg)]" />
+        <div className="absolute inset-[18%] rounded-full border border-white/25 [transform:rotateX(68deg)_rotateZ(-38deg)]" />
+        <div className="absolute inset-[22%] rounded-[28%] border border-white/55 bg-white/[0.025] shadow-[0_0_55px_rgba(255,255,255,0.08)] [clip-path:polygon(50%_0%,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)]">
+          <svg viewBox="0 0 100 100" className="h-full w-full" fill="none">
+            <path d="M50 0 93 25v50l-43 25L7 75V25L50 0Z M7 25l86 50M93 25 7 75M50 0v100M7 25l43 50 43-50M93 75 50 25 7 75" stroke="rgba(229,229,229,.75)" strokeWidth=".7" />
+            <circle cx="50" cy="0" r="2" fill="#FAFAFA" />
+            <circle cx="93" cy="25" r="2" fill="#A3A3A3" />
+            <circle cx="93" cy="75" r="2" fill="#FAFAFA" />
+            <circle cx="50" cy="100" r="2" fill="#A3A3A3" />
+            <circle cx="7" cy="75" r="2" fill="#FAFAFA" />
+            <circle cx="7" cy="25" r="2" fill="#A3A3A3" />
+          </svg>
+        </div>
+        <span className="absolute left-[8%] top-[46%] h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_12px_4px_rgba(255,255,255,.28)]" />
+        <span className="absolute right-[9%] top-[31%] h-1 w-1 rounded-full bg-neutral-400 shadow-[0_0_10px_3px_rgba(255,255,255,.18)]" />
+      </div>
+    </div>
   );
 }
 
@@ -477,67 +504,88 @@ export function HeroCanvas({
   touchOffsetRef,
   scrollProgressRef,
 }: HeroUniverseProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(true);
+  const [pageVisible, setPageVisible] = useState(true);
   const [contextLost, setContextLost] = useState(false);
+  const [webGlSupported, setWebGlSupported] = useState<boolean | null>(null);
   const isDark = theme === "dark";
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.05 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const updateVisibility = () => {
+      setPageVisible(document.visibilityState === "visible");
+    };
+
+    updateVisibility();
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
   }, []);
 
-  if (contextLost) return null;
+  useEffect(() => {
+    try {
+      const probe = document.createElement("canvas");
+      setWebGlSupported(
+        Boolean(
+          probe.getContext("webgl2") ||
+            probe.getContext("webgl") ||
+            probe.getContext("experimental-webgl")
+        )
+      );
+    } catch {
+      setWebGlSupported(false);
+    }
+  }, []);
+
+  if (webGlSupported === null) {
+    return <div aria-hidden="true" className="h-full w-full" />;
+  }
+
+  if (webGlSupported === false || contextLost) return <HeroCanvasFallback />;
 
   return (
-    <div
-      ref={containerRef}
-      aria-hidden="true"
-      className="touch-canvas-safe h-full w-full"
-    >
-      <Canvas
-        dpr={dpr}
-        frameloop={inView && !reducedMotion ? "always" : "demand"}
-        camera={{ position: [0, 0, 5.25], fov: 42 }}
-        gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
-        onCreated={({ gl }) => {
-          gl.domElement.addEventListener("webglcontextlost", (e) => {
-            e.preventDefault();
-            setContextLost(true);
-          });
-        }}
+    <WebGLBoundary fallback={<HeroCanvasFallback />}>
+      <div
+        aria-hidden="true"
+        className="touch-canvas-safe h-full w-full"
       >
-        <ambientLight intensity={isDark ? 0.95 : 1.35} />
-        <directionalLight position={[5, 6, 5]} intensity={isDark ? 1.85 : 1.45} color="#FFFFFF" />
-        <pointLight
-          position={[-3.5, 2.2, 3.2]}
-          intensity={isDark ? 2.4 : 0.9}
-          color={isDark ? "#38BDF8" : "#60A5FA"}
-          distance={12}
-        />
-        <directionalLight position={[2, -5, 2]} intensity={isDark ? 0.95 : 0.65} color="#3B82F6" />
+        <Canvas
+          dpr={dpr}
+          frameloop={pageVisible && !reducedMotion ? "always" : "demand"}
+          camera={{ position: [0, 0, isMobile ? 4.55 : 5.25], fov: isMobile ? 46 : 42 }}
+          gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
+          onCreated={({ gl }) => {
+            gl.domElement.addEventListener("webglcontextlost", (e) => {
+              e.preventDefault();
+              setContextLost(true);
+            });
+          }}
+        >
+          <ambientLight intensity={isDark ? 0.95 : 1.35} />
+          <directionalLight position={[5, 6, 5]} intensity={isDark ? 1.85 : 1.45} color="#FFFFFF" />
+          <pointLight
+            position={[-3.5, 2.2, 3.2]}
+            intensity={isDark ? 2.4 : 0.9}
+            color={isDark ? "#A3A3A3" : "#525252"}
+            distance={12}
+          />
+          <directionalLight position={[2, -5, 2]} intensity={isDark ? 0.45 : 0.35} color="#A3A3A3" />
 
-        <ParticleField
-          count={particleCount}
-          reducedMotion={reducedMotion}
-          primaryColor={isDark ? "#CBD5E1" : "#64748B"}
-          accentColor={isDark ? "#38BDF8" : "#0284C7"}
-          isDark={isDark}
-        />
-        <MathematicalOrrery
-          reducedMotion={reducedMotion}
-          isDark={isDark}
-          isMobile={isMobile}
-          touchOffsetRef={touchOffsetRef}
-          scrollProgressRef={scrollProgressRef}
-        />
-      </Canvas>
-    </div>
+          <ParticleField
+            count={particleCount}
+            reducedMotion={reducedMotion}
+            primaryColor={isDark ? "#A3A3A3" : "#737373"}
+            accentColor={isDark ? "#F5F5F5" : "#404040"}
+            isDark={isDark}
+          />
+          <MathematicalOrrery
+            reducedMotion={reducedMotion}
+            isDark={isDark}
+            isMobile={isMobile}
+            touchOffsetRef={touchOffsetRef}
+            scrollProgressRef={scrollProgressRef}
+          />
+        </Canvas>
+      </div>
+    </WebGLBoundary>
   );
 }

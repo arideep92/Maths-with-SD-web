@@ -1,20 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MathFormula } from "@/components/ui/MathFormula";
+import { MathGlyph } from "@/components/ui/MathGlyph";
 import { siteConfig } from "@/config/site";
 import type { AdaptiveQuality } from "@/hooks/useAdaptiveQuality";
 import type { ThemeMode } from "@/hooks/useTheme";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const MathStoryCanvas = dynamic(
-  () => import("@/components/scenes/MathStoryCanvas").then((m) => m.MathStoryCanvas),
-  { ssr: false }
-);
+type MathStoryCanvasComponent =
+  typeof import("@/components/scenes/MathStoryCanvas").MathStoryCanvas;
 
 export function MathStoryScene({
   quality,
@@ -24,10 +22,11 @@ export function MathStoryScene({
   theme: ThemeMode;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const scrollProgressRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [nearViewport, setNearViewport] = useState(false);
+  const [StoryCanvas, setStoryCanvas] =
+    useState<MathStoryCanvasComponent | null>(null);
 
   const chapters = siteConfig.storytelling.chapters;
 
@@ -41,9 +40,6 @@ export function MathStoryScene({
         ([entry]) => {
           if (entry.isIntersecting) {
             setNearViewport(true);
-            videoRef.current?.play().catch(() => {});
-          } else {
-            videoRef.current?.pause();
           }
         },
         { rootMargin: "220px 0px", threshold: 0.05 }
@@ -74,6 +70,23 @@ export function MathStoryScene({
     };
   }, []);
 
+  useEffect(() => {
+    if (!nearViewport || StoryCanvas || quality.reducedMotion) return;
+
+    let active = true;
+    import("@/components/scenes/MathStoryCanvas")
+      .then(({ MathStoryCanvas: LoadedCanvas }) => {
+        if (active) setStoryCanvas(() => LoadedCanvas);
+      })
+      .catch((error: unknown) => {
+        console.error("Unable to load the mathematics visualization.", error);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [nearViewport, quality.reducedMotion, StoryCanvas]);
+
   const handleSelectChapter = (idx: number) => {
     setActiveIndex(idx);
     scrollProgressRef.current = idx === 0 ? 0 : idx === 1 ? 0.5 : 1;
@@ -85,25 +98,14 @@ export function MathStoryScene({
       ref={sectionRef}
       className="relative overflow-x-clip border-t border-[#E2E2DF] bg-[#F0F0EE] py-14 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#171717] dark:text-[#F5F5F5] sm:py-22"
     >
-      {/* Subtle Background Ambient Video Layer (Lazy-Loaded Outside First Viewport) */}
+      {/* Static texture keeps the background atmospheric without decoding video */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        {nearViewport && quality.enableHeavy3D ? (
-          <video
-            ref={videoRef}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/assets/posters/lissajous-poster.webp"
-            className="h-full w-full object-cover opacity-[0.05] grayscale invert dark:opacity-[0.14] dark:invert-0"
-          >
-            <source src="/assets/videos/transitions/lissajous.mp4" type="video/mp4" />
-          </video>
-        ) : (
+        {nearViewport && (
           <img
             src="/assets/posters/lissajous-poster.webp"
             alt=""
+            decoding="async"
+            fetchPriority="low"
             className="h-full w-full object-cover opacity-[0.05] grayscale invert dark:opacity-[0.14] dark:invert-0"
           />
         )}
@@ -115,14 +117,28 @@ export function MathStoryScene({
           {/* Sticky / Elevated 3D Storytelling Canvas */}
           <div className="lg:col-span-7">
             <div className="relative h-60 w-full overflow-hidden rounded-2xl border border-[#E2E2DF] bg-[#FAFAF8] shadow-[0_14px_38px_-20px_rgba(0,0,0,0.12)] dark:border-[#2A2A2A] dark:bg-[#080808] dark:shadow-[0_18px_48px_-24px_rgba(0,0,0,0.85)] min-[375px]:h-64 sm:h-80 lg:h-[420px]">
-              {nearViewport && quality.mounted && (
-                <MathStoryCanvas
+              {nearViewport &&
+              quality.mounted &&
+              !quality.reducedMotion &&
+              StoryCanvas ? (
+                <StoryCanvas
                   scrollProgressRef={scrollProgressRef}
                   reducedMotion={quality.reducedMotion}
                   dpr={quality.dpr}
                   theme={theme}
                   isMobile={quality.isMobile}
+                  activeIndex={activeIndex}
                 />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+                  <MathGlyph
+                    variant={activeIndex === 0 ? "polyhedron" : activeIndex === 1 ? "orbit" : "graph"}
+                    className="h-32 w-32 text-[#525252] dark:text-[#D4D4D4]"
+                  />
+                </div>
               )}
 
               {/* Subtle Sparse Equation Overlay Inside Visual Frame */}

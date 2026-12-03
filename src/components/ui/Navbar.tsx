@@ -5,6 +5,7 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import type { ThemeMode } from "@/hooks/useTheme";
 
 const NAV_ITEMS = [
+  { id: "hero", label: "Home", href: "#hero" },
   { id: "meet-sd", label: "Meet SD", href: "#meet-sd" },
   { id: "mathematics", label: "Mathematics", href: "#mathematics" },
   { id: "approach", label: "Approach", href: "#approach" },
@@ -75,9 +76,12 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
       if (e.matches) setOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     mq.addEventListener("change", onDesktop);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
       mq.removeEventListener("change", onDesktop);
     };
   }, [open]);
@@ -115,7 +119,7 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717] dark:focus-visible:outline-[#F5F5F5] ${
+                  className={`${item.id === "hero" ? "hidden" : ""} relative py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717] dark:focus-visible:outline-[#F5F5F5] ${
                     isActive
                       ? "text-[#171717] dark:text-[#F5F5F5]"
                       : "text-[#666666] hover:text-[#171717] dark:text-[#A1A1A1] dark:hover:text-[#F5F5F5]"

@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ThemeMode } from "@/hooks/useTheme";
+import { MathGlyph } from "@/components/ui/MathGlyph";
+import { WebGLBoundary } from "@/components/ui/WebGLBoundary";
 
 interface MathStoryCanvasProps {
   scrollProgressRef: React.MutableRefObject<number>;
@@ -11,6 +13,7 @@ interface MathStoryCanvasProps {
   dpr: [number, number];
   theme: ThemeMode;
   isMobile: boolean;
+  activeIndex: number;
 }
 
 function CoordinateAxes({ color, isDark }: { color: string; isDark: boolean }) {
@@ -238,6 +241,7 @@ export function MathStoryCanvas({
   dpr,
   theme,
   isMobile,
+  activeIndex,
 }: MathStoryCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -258,32 +262,52 @@ export function MathStoryCanvas({
     return () => observer.disconnect();
   }, []);
 
-  if (contextLost) return null;
+  const fallbackVariant =
+    activeIndex === 0 ? "polyhedron" : activeIndex === 1 ? "orbit" : "graph";
+  const fallback = (
+    <div
+      aria-hidden="true"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden"
+    >
+      <div className="absolute h-[74%] max-h-72 aspect-square rounded-full border border-[#A1A1A1]/20 dark:border-white/15" />
+      <div className="absolute h-[58%] max-h-56 aspect-square rounded-full border border-[#A1A1A1]/30 [transform:rotateX(66deg)_rotateZ(-24deg)] dark:border-white/25" />
+      <MathGlyph
+        variant={fallbackVariant}
+        className="relative h-[52%] max-h-52 w-[52%] text-[#525252] dark:text-[#D4D4D4]"
+      />
+      <span className="absolute left-[24%] top-[35%] h-1.5 w-1.5 rounded-full bg-[#525252] dark:bg-[#D4D4D4]" />
+      <span className="absolute right-[25%] bottom-[32%] h-1 w-1 rounded-full bg-[#A1A1A1] dark:bg-[#737373]" />
+    </div>
+  );
+
+  if (contextLost) return fallback;
 
   return (
-    <div ref={containerRef} aria-hidden="true" className="touch-canvas-safe h-full w-full">
-      <Canvas
-        dpr={dpr}
-        frameloop={inView && !reducedMotion ? "always" : "demand"}
-        camera={{ position: [0, 0, 4.9], fov: 42 }}
-        gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
-        onCreated={({ gl }) => {
-          gl.domElement.addEventListener("webglcontextlost", (e) => {
-            e.preventDefault();
-            setContextLost(true);
-          });
-        }}
-      >
-        <ambientLight intensity={isDark ? 0.8 : 1.25} />
-        <directionalLight position={[4, 6, 5]} intensity={isDark ? 1.6 : 1.35} color="#FFFFFF" />
-        <directionalLight position={[-4, -3, 3]} intensity={0.7} color="#A1A1A1" />
-        <StoryUniverse
-          scrollProgressRef={scrollProgressRef}
-          reducedMotion={reducedMotion}
-          isDark={isDark}
-          isMobile={isMobile}
-        />
-      </Canvas>
-    </div>
+    <WebGLBoundary fallback={fallback}>
+      <div ref={containerRef} aria-hidden="true" className="touch-canvas-safe h-full w-full">
+        <Canvas
+          dpr={dpr}
+          frameloop={inView && !reducedMotion ? "always" : "demand"}
+          camera={{ position: [0, 0, 4.9], fov: 42 }}
+          gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
+          onCreated={({ gl }) => {
+            gl.domElement.addEventListener("webglcontextlost", (e) => {
+              e.preventDefault();
+              setContextLost(true);
+            });
+          }}
+        >
+          <ambientLight intensity={isDark ? 0.8 : 1.25} />
+          <directionalLight position={[4, 6, 5]} intensity={isDark ? 1.6 : 1.35} color="#FFFFFF" />
+          <directionalLight position={[-4, -3, 3]} intensity={0.7} color="#A1A1A1" />
+          <StoryUniverse
+            scrollProgressRef={scrollProgressRef}
+            reducedMotion={reducedMotion}
+            isDark={isDark}
+            isMobile={isMobile}
+          />
+        </Canvas>
+      </div>
+    </WebGLBoundary>
   );
 }

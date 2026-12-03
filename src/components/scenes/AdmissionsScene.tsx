@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Check, Copy, MapPin, MessageCircle } from "lucide-react";
 import { DepthCard } from "@/components/ui/DepthCard";
+import { MathGlyph } from "@/components/ui/MathGlyph";
 import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 import { googleBusinessSummary } from "@/data/reviews";
 
@@ -72,8 +73,12 @@ export function AdmissionsScene({ reducedMotion }: { reducedMotion: boolean }) {
     <section
       id="contact"
       ref={sectionRef}
-      className="border-t border-[#E2E2DF] bg-[#FAFAF8] py-12 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] sm:py-22"
+      className="relative overflow-hidden border-t border-[#E2E2DF] bg-[#FAFAF8] py-12 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] sm:py-22"
     >
+      <MathGlyph
+        variant="graph"
+        className="pointer-events-none absolute bottom-28 right-1 h-16 w-16 text-[#777777]/10 dark:text-white/[0.07] md:right-8 md:h-28 md:w-28 md:text-[#777777]/15 md:dark:text-white/10"
+      />
       <div className="mx-auto max-w-4xl px-3.5 text-center min-[360px]:px-4 sm:px-6">
         <div data-contact-reveal>
           <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-4xl">

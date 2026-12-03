@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { DepthCard } from "@/components/ui/DepthCard";
+import { MathGlyph } from "@/components/ui/MathGlyph";
 import { buildWhatsAppUrl } from "@/config/site";
 import { courses, type CourseCategory, type CourseItem } from "@/data/courses";
 
@@ -20,6 +21,7 @@ export function CoursesScene({ reducedMotion }: { reducedMotion: boolean }) {
   const [categoryFilter, setCategoryFilter] = useState<"all" | CourseCategory>("all");
   const [selectedId, setSelectedId] = useState<string>(courses[0].id);
   const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
+  const [openMobileCategory, setOpenMobileCategory] = useState<"school" | "competitive" | null>("school");
   const [desktopDetailsOpen, setDesktopDetailsOpen] = useState(false);
 
   useEffect(() => {
@@ -75,10 +77,38 @@ export function CoursesScene({ reducedMotion }: { reducedMotion: boolean }) {
 
   const renderMobileGroup = (label: string, items: CourseItem[]) => {
     if (items.length === 0) return null;
+    const category = items[0].category;
+    const isOpen = openMobileCategory === category;
+    const panelId = `mobile-course-${category}`;
     return (
-      <div className="mt-6 first:mt-0">
-        <p className="mb-2 text-xs font-medium text-[#666666] dark:text-[#A1A1A1]">{label}</p>
-        <div className="divide-y divide-[#E2E2DF] border-t border-b border-[#E2E2DF] dark:divide-[#2A2A2A] dark:border-[#2A2A2A]">
+      <div className="border-b border-[#E2E2DF] first:border-t dark:border-[#2A2A2A]">
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={() => setOpenMobileCategory(isOpen ? null : category)}
+          className="flex min-h-[58px] w-full items-center justify-between gap-3 text-left"
+        >
+          <span className="flex items-center gap-3 font-display text-[15px] font-semibold">
+            <MathGlyph
+              variant={category === "school" ? "polyhedron" : "orbit"}
+              className="h-8 w-8 text-[#777777] dark:text-[#A1A1A1]"
+            />
+            {label}
+          </span>
+          <ChevronDown
+            aria-hidden="true"
+            className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+          />
+        </button>
+        <div
+          id={panelId}
+          className={`grid transition-[grid-template-rows] duration-250 ${
+            isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="divide-y divide-[#E2E2DF] pb-1 dark:divide-[#2A2A2A]">
           {items.map((course) => {
             const isOpen = expandedMobileId === course.id;
             const enquiryHref = buildWhatsAppUrl(
@@ -86,7 +116,7 @@ export function CoursesScene({ reducedMotion }: { reducedMotion: boolean }) {
             );
 
             return (
-              <div key={course.id} className="py-4">
+              <div key={course.id} className="py-3.5">
                 <div className="flex flex-wrap items-start justify-between gap-2.5">
                   <div className="min-w-0 flex-1">
                     <h3 className="font-display text-base font-semibold">{course.shortLabel}</h3>
@@ -108,7 +138,7 @@ export function CoursesScene({ reducedMotion }: { reducedMotion: boolean }) {
                   </a>
                 </div>
 
-                <p className="mt-2 text-sm leading-relaxed text-[#666666] dark:text-[#A1A1A1]">
+                <p className="mt-2 text-[13px] leading-relaxed text-[#666666] dark:text-[#A1A1A1]">
                   {course.summary}
                 </p>
 
@@ -140,6 +170,8 @@ export function CoursesScene({ reducedMotion }: { reducedMotion: boolean }) {
               </div>
             );
           })}
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -172,7 +204,7 @@ export function CoursesScene({ reducedMotion }: { reducedMotion: boolean }) {
           <div
             role="group"
             aria-label="Filter courses by category"
-            className="inline-flex max-w-full flex-wrap self-start rounded-full border border-[#E2E2DF] bg-[#F0F0EE] p-1 dark:border-[#2A2A2A] dark:bg-[#171717]"
+            className="hidden max-w-full flex-wrap self-start rounded-full border border-[#E2E2DF] bg-[#F0F0EE] p-1 md:inline-flex dark:border-[#2A2A2A] dark:bg-[#171717]"
           >
             <button
               type="button"
@@ -216,7 +248,8 @@ export function CoursesScene({ reducedMotion }: { reducedMotion: boolean }) {
           <div role="tablist" aria-label="Course Tracks" className="md:col-span-5">
             {schoolCourses.length > 0 && (
               <>
-                <p className="mb-2 px-3 text-xs font-medium text-[#666666] dark:text-[#A1A1A1]">
+                <p className="mb-2 flex items-center gap-2 px-3 text-xs font-medium text-[#666666] dark:text-[#A1A1A1]">
+                  <MathGlyph variant="polyhedron" className="h-6 w-6 text-[#777777] dark:text-[#A1A1A1]" />
                   School Boards
                 </p>
                 <div className="space-y-1">
@@ -260,8 +293,9 @@ export function CoursesScene({ reducedMotion }: { reducedMotion: boolean }) {
                 <p
                   className={`${
                     schoolCourses.length > 0 ? "mt-5" : ""
-                  } mb-2 px-3 text-xs font-medium text-[#666666] dark:text-[#A1A1A1]`}
+                  } mb-2 flex items-center gap-2 px-3 text-xs font-medium text-[#666666] dark:text-[#A1A1A1]`}
                 >
+                  <MathGlyph variant="orbit" className="h-6 w-6 text-[#777777] dark:text-[#A1A1A1]" />
                   Competitive Examinations
                 </p>
                 <div className="space-y-1">
