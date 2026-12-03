@@ -143,11 +143,9 @@ export function HeroScene({
     const rect = sectionRef.current.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
     const y = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
-    spotlightRef.current.style.background = `radial-gradient(620px circle at ${x.toFixed(1)}% ${y.toFixed(1)}%, ${
-      theme === "dark"
-        ? "rgba(255,255,255,0.08)"
-        : "rgba(15,23,42,0.045)"
-    }, transparent 66%)`;
+    spotlightRef.current.style.setProperty("--spotlight-x", `${x.toFixed(1)}%`);
+    spotlightRef.current.style.setProperty("--spotlight-y", `${y.toFixed(1)}%`);
+    spotlightRef.current.dataset.active = "true";
   };
 
   return (
@@ -156,7 +154,7 @@ export function HeroScene({
       ref={sectionRef}
       onTouchMove={handleTouchMove}
       onPointerMove={handlePointerMove}
-      className="relative flex min-h-[92dvh] w-full flex-col justify-between overflow-hidden bg-[#FAFAF8] pt-[4.5rem] pb-5 text-[#171717] dark:bg-gradient-to-b dark:from-[#111111] dark:via-[#090909] dark:to-[#050505] dark:text-[#F5F5F5] sm:min-h-[96dvh] sm:pt-24 sm:pb-10"
+      className="relative flex min-h-[92dvh] w-full flex-col justify-between overflow-x-clip bg-[#FAFAF8] pt-[4.5rem] pb-5 text-[#171717] dark:bg-gradient-to-b dark:from-[#111111] dark:via-[#090909] dark:to-[#050505] dark:text-[#F5F5F5] sm:min-h-[96dvh] sm:pt-24 sm:pb-10"
     >
       {/* Layered atmospheric background with monochrome lighting and coordinate grid */}
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
@@ -179,26 +177,15 @@ export function HeroScene({
 
         {/* Subtle Mathematical Coordinate Grid with Soft Radial Mask */}
         <div
-          className="absolute inset-0 opacity-[0.35] dark:opacity-[0.55]"
-          style={{
-            backgroundImage:
-              theme === "dark"
-                ? "linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px)"
-                : "linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-            maskImage:
-              "radial-gradient(ellipse 78% 72% at 50% 48%, black 35%, transparent 92%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 78% 72% at 50% 48%, black 35%, transparent 92%)",
-          }}
+          className="hero-coordinate-grid absolute inset-0 opacity-[0.35] dark:opacity-[0.55]"
         />
 
         {/* Restrained neutral ambient lighting */}
-        <div className="absolute -left-28 top-1/4 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.045)_0%,transparent_72%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(255,255,255,0.055)_0%,transparent_72%)] sm:h-96 sm:w-96" />
-        <div className="hidden h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.055)_0%,rgba(255,255,255,0.015)_48%,transparent_74%)] blur-3xl dark:lg:block lg:absolute lg:right-4 lg:top-16" />
+        <div className="absolute -left-28 top-1/4 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.045)_0%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.055)_0%,transparent_72%)] sm:h-96 sm:w-96" />
+        <div className="absolute right-4 top-16 hidden h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.04)_0%,rgba(255,255,255,0.01)_48%,transparent_74%)] lg:block" />
 
         {/* Desktop Cursor-Responsive Ambient Lighting */}
-        <div ref={spotlightRef} className="absolute inset-0 transition-opacity duration-300" />
+        <div ref={spotlightRef} className="hero-pointer-spotlight pointer-events-none absolute inset-0" />
       </div>
 
       {/* Tasteful Mathematical Detail: Faint Geometric Construction Circles & Equations (Desktop Only) */}
@@ -237,36 +224,42 @@ export function HeroScene({
         {/* 3D Mathematical Universe */}
         <div
           ref={stageRef}
-          className="relative order-2 flex h-[300px] w-full items-center justify-center min-[375px]:h-[320px] min-[412px]:h-[340px] sm:h-80 lg:order-2 lg:col-span-6 lg:h-[490px]"
+          className="relative order-2 flex w-full flex-col lg:order-2 lg:col-span-6"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.06)_0%,transparent_72%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(255,255,255,0.09)_0%,transparent_76%)] sm:h-80 sm:w-80"
-          />
-          {quality.mounted && !quality.reducedMotion && canvasReady ? (
-            <HeroCanvas
-              particleCount={quality.particleCount}
-              reducedMotion={quality.reducedMotion}
-              dpr={quality.dpr}
-              theme={theme}
-              isMobile={quality.isMobile}
-              touchOffsetRef={touchOffsetRef}
-              scrollProgressRef={scrollProgressRef}
+          <div className="relative isolate flex h-[250px] w-full items-center justify-center min-[360px]:h-[270px] min-[375px]:h-[280px] min-[412px]:h-[300px] sm:h-[340px] lg:h-[380px]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.055)_0%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.08)_0%,transparent_76%)] sm:h-80 sm:w-80"
             />
-          ) : (
-            <HeroVisualPlaceholder />
-          )}
-          <div className="absolute inset-x-1 bottom-0 z-10 border-t border-white/15 bg-gradient-to-t from-[#080808]/95 via-[#080808]/85 to-transparent px-3 pt-5 pb-2 text-white sm:inset-x-5 sm:bottom-1 sm:px-4 sm:pt-6 sm:pb-3">
+            {quality.mounted && !quality.reducedMotion && canvasReady ? (
+              <HeroCanvas
+                particleCount={quality.particleCount}
+                reducedMotion={quality.reducedMotion}
+                dpr={quality.dpr}
+                theme={theme}
+                isMobile={quality.isMobile}
+                touchOffsetRef={touchOffsetRef}
+                scrollProgressRef={scrollProgressRef}
+              />
+            ) : (
+              <HeroVisualPlaceholder />
+            )}
+          </div>
+
+          <section
+            aria-label="Explore an idea"
+            className="hero-idea-panel relative z-10 mt-3 w-full p-3.5 sm:mt-4 sm:p-4"
+          >
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[9px] font-semibold tracking-[0.2em] text-white/55 uppercase sm:text-[10px]">
+              <h2 className="hero-idea-heading text-[11px] font-semibold tracking-[0.16em] uppercase">
                 Explore an idea
-              </span>
-              <span className="text-[9px] tracking-[0.14em] text-white/40 uppercase">
+              </h2>
+              <span className="hero-idea-muted text-[10px] tabular-nums tracking-[0.12em]">
                 0{activeIdea + 1} / 03
               </span>
             </div>
             <div
-              className="mt-2 flex gap-1.5"
+              className="mt-3 grid grid-cols-3 gap-2"
               role="group"
               aria-label="Choose a mathematics topic"
             >
@@ -276,30 +269,29 @@ export function HeroScene({
                   type="button"
                   aria-pressed={activeIdea === index}
                   onClick={() => setActiveIdea(index)}
-                  className={`min-h-8 flex-1 rounded-full px-2 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                    activeIdea === index
-                      ? "bg-white text-[#111111]"
-                      : "bg-white/[0.06] text-white/65 hover:bg-white/[0.12] hover:text-white"
-                  }`}
+                  className="hero-idea-button"
                 >
                   {chapter.title}
                 </button>
               ))}
             </div>
             <div
+              key={siteConfig.storytelling.chapters[activeIdea].id}
               aria-label={siteConfig.storytelling.chapters[activeIdea].title}
               aria-live="polite"
-              className="mt-2.5 flex min-h-9 flex-col justify-center gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
+              className="hero-idea-content mt-3 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4"
             >
-              <p className="min-w-0 text-[11px] leading-snug text-white/65 sm:text-xs">
+              <p className="hero-idea-muted min-w-0 text-xs leading-relaxed sm:text-[13px]">
                 {siteConfig.storytelling.chapters[activeIdea].caption}
               </p>
-              <MathFormula
-                latex={siteConfig.storytelling.chapters[activeIdea].formula}
-                className="shrink-0 text-center text-xs text-white sm:text-sm"
-              />
+              <div className="hero-idea-formula min-w-0 max-w-full text-[13px] sm:text-sm">
+                <MathFormula
+                  latex={siteConfig.storytelling.chapters[activeIdea].formula}
+                  className="inline-block min-w-max"
+                />
+              </div>
             </div>
-          </div>
+          </section>
         </div>
 
         {/* Editorial Headline, Improved Supporting Text Readability & Elevated CTAs */}
@@ -309,12 +301,12 @@ export function HeroScene({
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-6 -inset-y-6 -z-10 rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.035)_0%,transparent_70%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(255,255,255,0.06)_0%,transparent_70%)]"
+            className="pointer-events-none absolute -inset-x-6 -inset-y-6 -z-10 rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.035)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.06)_0%,transparent_70%)]"
           />
 
           <h1
             data-hero-enter
-            className="font-display text-[clamp(2.35rem,12vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-[#171717] dark:text-[#F8FAFC] sm:text-5xl lg:text-[58px]"
+            className="font-display text-[clamp(2.35rem,12vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-[#171717] dark:text-[#F8FAFC] sm:text-5xl lg:text-[58px] lg:leading-[1.02]"
           >
             {siteConfig.hero.headline}
           </h1>
@@ -342,7 +334,7 @@ export function HeroScene({
             </a>
             <a
               href="#meet-sd"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#D8D8D2] bg-[#F0F0EE]/90 px-3 py-3 text-[13px] font-medium text-[#171717] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B8B8B0] hover:bg-[#E7E7E4] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:border-white/15 dark:bg-[#171717]/85 dark:text-[#F5F5F5] dark:hover:border-white/30 dark:hover:bg-[#222222] dark:focus-visible:outline-[#F5F5F5] sm:px-6 sm:text-sm"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#D8D8D2] bg-[#F0F0EE] px-3 py-3 text-[13px] font-medium text-[#171717] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B8B8B0] hover:bg-[#E7E7E4] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:border-white/15 dark:bg-[#171717] dark:text-[#F5F5F5] dark:hover:border-white/30 dark:hover:bg-[#222222] dark:focus-visible:outline-[#F5F5F5] sm:px-6 sm:text-sm"
             >
               {siteConfig.hero.secondaryCta}
             </a>

@@ -1,10 +1,33 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ThemeMode } from "@/hooks/useTheme";
 import { WebGLBoundary } from "@/components/ui/WebGLBoundary";
+
+function ContextLossHandler({
+  onContextLost,
+}: {
+  onContextLost: () => void;
+}) {
+  const gl = useThree((state) => state.gl);
+
+  useEffect(() => {
+    const canvas = gl.domElement;
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      onContextLost();
+    };
+
+    canvas.addEventListener("webglcontextlost", handleContextLost);
+    return () => {
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
+    };
+  }, [gl, onContextLost]);
+
+  return null;
+}
 
 interface HeroUniverseProps {
   particleCount: number;
@@ -252,6 +275,8 @@ function MathematicalOrrery({
     const t = state.clock.elapsedTime;
     const scrollP = scrollProgressRef.current;
 
+    if (reducedMotion) return;
+
     const pointerInfluenceX =
       (isMobile ? touchOffsetRef.current.x : state.pointer.x + touchOffsetRef.current.x) *
         0.28 +
@@ -271,17 +296,13 @@ function MathematicalOrrery({
       0.055
     );
 
-    if (!reducedMotion) {
-      const targetCamX = Math.sin(t * 0.24) * 0.14 + (isMobile ? 0 : state.pointer.x * 0.16);
-      const targetCamY = Math.cos(t * 0.2) * 0.1 + (isMobile ? 0 : state.pointer.y * 0.1);
-      const targetCamZ = (isMobile ? 4.55 : 5.25) - scrollP * 0.85;
-      state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetCamX, 0.04);
-      state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetCamY, 0.04);
-      state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetCamZ, 0.05);
-      state.camera.lookAt(0, 0, 0);
-    }
-
-    if (reducedMotion) return;
+    const targetCamX = Math.sin(t * 0.24) * 0.14 + (isMobile ? 0 : state.pointer.x * 0.16);
+    const targetCamY = Math.cos(t * 0.2) * 0.1 + (isMobile ? 0 : state.pointer.y * 0.1);
+    const targetCamZ = (isMobile ? 5 : 5.7) - scrollP * (isMobile ? 0.35 : 0.4);
+    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetCamX, 0.04);
+    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetCamY, 0.04);
+    state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetCamZ, 0.05);
+    state.camera.lookAt(0, 0, 0);
 
     if (icoGroupRef.current) {
       icoGroupRef.current.rotation.y += delta * 0.15;
@@ -344,7 +365,7 @@ function MathematicalOrrery({
   const ringColor2 = isDark ? "#737373" : "#262626";
 
   return (
-    <group ref={groupRef} scale={isMobile ? 1.08 : 1.13}>
+    <group ref={groupRef} scale={isMobile ? 0.94 : 1.04}>
       {/* Outer Polyhedral Wireframe + Glowing Vertex Nodes & Interior Connecting Rays */}
       <group ref={icoGroupRef}>
         <mesh>
@@ -471,25 +492,25 @@ function HeroCanvasFallback() {
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-full w-full items-center justify-center"
+      className="relative flex h-full w-full items-center justify-center text-[#404040] dark:text-[#D4D4D4]"
     >
       <div className="relative aspect-square h-[72%] max-h-[330px]">
-        <div className="absolute inset-[8%] rounded-full border border-white/10" />
-        <div className="absolute inset-[18%] rounded-full border border-white/40 [transform:rotateX(68deg)_rotateZ(24deg)]" />
-        <div className="absolute inset-[18%] rounded-full border border-white/25 [transform:rotateX(68deg)_rotateZ(-38deg)]" />
-        <div className="absolute inset-[22%] rounded-[28%] border border-white/55 bg-white/[0.025] shadow-[0_0_55px_rgba(255,255,255,0.08)] [clip-path:polygon(50%_0%,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)]">
+        <div className="absolute inset-[8%] rounded-full border border-current/15" />
+        <div className="absolute inset-[18%] rounded-full border border-current/40 [transform:rotateX(68deg)_rotateZ(24deg)]" />
+        <div className="absolute inset-[18%] rounded-full border border-current/25 [transform:rotateX(68deg)_rotateZ(-38deg)]" />
+        <div className="absolute inset-[22%] rounded-[28%] border border-current/55 bg-current/[0.025] shadow-[0_0_55px_rgba(23,23,23,0.06)] dark:shadow-[0_0_55px_rgba(255,255,255,0.08)] [clip-path:polygon(50%_0%,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)]">
           <svg viewBox="0 0 100 100" className="h-full w-full" fill="none">
-            <path d="M50 0 93 25v50l-43 25L7 75V25L50 0Z M7 25l86 50M93 25 7 75M50 0v100M7 25l43 50 43-50M93 75 50 25 7 75" stroke="rgba(229,229,229,.75)" strokeWidth=".7" />
-            <circle cx="50" cy="0" r="2" fill="#FAFAFA" />
-            <circle cx="93" cy="25" r="2" fill="#A3A3A3" />
-            <circle cx="93" cy="75" r="2" fill="#FAFAFA" />
-            <circle cx="50" cy="100" r="2" fill="#A3A3A3" />
-            <circle cx="7" cy="75" r="2" fill="#FAFAFA" />
-            <circle cx="7" cy="25" r="2" fill="#A3A3A3" />
+            <path d="M50 0 93 25v50l-43 25L7 75V25L50 0Z M7 25l86 50M93 25 7 75M50 0v100M7 25l43 50 43-50M93 75 50 25 7 75" stroke="currentColor" strokeOpacity=".75" strokeWidth=".7" />
+            <circle cx="50" cy="0" r="2" fill="currentColor" />
+            <circle cx="93" cy="25" r="2" fill="currentColor" fillOpacity=".65" />
+            <circle cx="93" cy="75" r="2" fill="currentColor" />
+            <circle cx="50" cy="100" r="2" fill="currentColor" fillOpacity=".65" />
+            <circle cx="7" cy="75" r="2" fill="currentColor" />
+            <circle cx="7" cy="25" r="2" fill="currentColor" fillOpacity=".65" />
           </svg>
         </div>
-        <span className="absolute left-[8%] top-[46%] h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_12px_4px_rgba(255,255,255,.28)]" />
-        <span className="absolute right-[9%] top-[31%] h-1 w-1 rounded-full bg-neutral-400 shadow-[0_0_10px_3px_rgba(255,255,255,.18)]" />
+        <span className="absolute left-[8%] top-[46%] h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_12px_4px_rgba(23,23,23,.12)] dark:shadow-[0_0_12px_4px_rgba(255,255,255,.28)]" />
+        <span className="absolute right-[9%] top-[31%] h-1 w-1 rounded-full bg-current/60 shadow-[0_0_10px_3px_rgba(23,23,23,.1)] dark:shadow-[0_0_10px_3px_rgba(255,255,255,.18)]" />
       </div>
     </div>
   );
@@ -508,6 +529,7 @@ export function HeroCanvas({
   const [contextLost, setContextLost] = useState(false);
   const [webGlSupported, setWebGlSupported] = useState<boolean | null>(null);
   const isDark = theme === "dark";
+  const handleContextLost = useCallback(() => setContextLost(true), []);
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -551,15 +573,10 @@ export function HeroCanvas({
         <Canvas
           dpr={dpr}
           frameloop={pageVisible && !reducedMotion ? "always" : "demand"}
-          camera={{ position: [0, 0, isMobile ? 4.55 : 5.25], fov: isMobile ? 46 : 42 }}
+          camera={{ position: [0, 0, isMobile ? 5 : 5.7], fov: isMobile ? 49 : 46 }}
           gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
-          onCreated={({ gl }) => {
-            gl.domElement.addEventListener("webglcontextlost", (e) => {
-              e.preventDefault();
-              setContextLost(true);
-            });
-          }}
         >
+          <ContextLossHandler onContextLost={handleContextLost} />
           <ambientLight intensity={isDark ? 0.95 : 1.35} />
           <directionalLight position={[5, 6, 5]} intensity={isDark ? 1.85 : 1.45} color="#FFFFFF" />
           <pointLight
