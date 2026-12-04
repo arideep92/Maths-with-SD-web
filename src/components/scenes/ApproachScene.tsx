@@ -46,7 +46,7 @@ export function ApproachScene({ reducedMotion }: { reducedMotion: boolean }) {
     <section
       id="approach"
       ref={sectionRef}
-      className="border-t border-[#E2E2DF] bg-[#FAFAF8] py-12 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] sm:py-22"
+      className="border-t border-[#E2E2DF] bg-[#FAFAF8] py-12 text-[#171717] dark:border-[#292929] dark:bg-[#0A0A0A] dark:text-[#EAEAEA] sm:py-22"
     >
       <div className="mx-auto max-w-5xl px-3.5 min-[360px]:px-4 sm:px-6">
         <div className="max-w-2xl">

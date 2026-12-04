@@ -269,11 +269,11 @@ export function MathStoryCanvas({
       aria-hidden="true"
       className="relative flex h-full w-full items-center justify-center overflow-hidden"
     >
-      <div className="absolute h-[74%] max-h-72 aspect-square rounded-full border border-[#A1A1A1]/20 dark:border-white/15" />
-      <div className="absolute h-[58%] max-h-56 aspect-square rounded-full border border-[#A1A1A1]/30 [transform:rotateX(66deg)_rotateZ(-24deg)] dark:border-white/25" />
+      <div className="absolute h-[74%] max-h-72 aspect-square rounded-full border border-[#A1A1A1]/20 dark:border-[#666666]/25" />
+      <div className="absolute h-[58%] max-h-56 aspect-square rounded-full border border-[#A1A1A1]/30 [transform:rotateX(66deg)_rotateZ(-24deg)] dark:border-[#666666]/40" />
       <MathGlyph
         variant={fallbackVariant}
-        className="relative h-[52%] max-h-52 w-[52%] text-[#525252] dark:text-[#D4D4D4]"
+        className="relative h-[52%] max-h-52 w-[52%] text-[#525252] dark:text-[#A1A1A1]"
       />
       <span className="absolute left-[24%] top-[35%] h-1.5 w-1.5 rounded-full bg-[#525252] dark:bg-[#D4D4D4]" />
       <span className="absolute right-[25%] bottom-[32%] h-1 w-1 rounded-full bg-[#A1A1A1] dark:bg-[#737373]" />

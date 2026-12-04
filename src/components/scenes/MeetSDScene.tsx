@@ -91,7 +91,7 @@ function MethodologyCard({
             transformStyle: "preserve-3d",
           } as React.CSSProperties
         }
-        className="group relative h-full overflow-hidden rounded-xl border border-[#E2E2DF] bg-[#F0F0EE]/90 p-3.5 shadow-[0_6px_18px_-12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-[#B8B8B0] hover:shadow-[0_16px_32px_-16px_rgba(0,0,0,0.14)] active:scale-[0.985] active:border-[#A1A1A1] dark:border-[#2A2A2A] dark:bg-[#171717]/90 dark:shadow-[0_10px_24px_-14px_rgba(0,0,0,0.85)] dark:hover:border-[#555555] dark:hover:shadow-[0_18px_36px_-16px_rgba(0,0,0,0.55)] dark:active:border-[#666666]"
+        className="group relative h-full overflow-hidden rounded-xl border border-[#E2E2DF] bg-[#F0F0EE]/90 p-3.5 shadow-[0_6px_18px_-12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-[#B8B8B0] hover:shadow-[0_16px_32px_-16px_rgba(0,0,0,0.14)] active:scale-[0.985] active:border-[#A1A1A1] dark:border-[#292929] dark:bg-[#111111]/90 dark:shadow-[0_10px_24px_-14px_rgba(0,0,0,0.85)] dark:hover:border-[#3A3A3A] dark:hover:shadow-[0_18px_36px_-16px_rgba(0,0,0,0.75)] dark:active:border-[#444444]"
       >
         {/* Subtle cursor-following illumination border & radial highlight (desktop only) */}
         {desktopTiltEnabled && (
@@ -100,7 +100,7 @@ function MethodologyCard({
             style={{
               opacity: "var(--spot-opacity)",
               background:
-                "radial-gradient(240px circle at var(--mx) var(--my), rgba(255,255,255,0.12), transparent 68%)",
+                "radial-gradient(240px circle at var(--mx) var(--my), rgba(255,255,255,0.04), transparent 68%)",
             }}
             className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           />
@@ -374,15 +374,15 @@ export function MeetSDScene({ reducedMotion }: { reducedMotion: boolean }) {
     <section
       id="meet-sd"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-[#E2E2DF] bg-[#FAFAF8] py-12 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] sm:py-22"
+      className="relative overflow-hidden border-t border-[#E2E2DF] bg-[#FAFAF8] py-12 text-[#171717] dark:border-[#292929] dark:bg-[#0A0A0A] dark:text-[#EAEAEA] sm:py-22"
     >
       {/* Subtle background depth with charcoal lighting and geometric symbols */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.045)_0%,rgba(15,23,42,0.012)_45%,transparent_72%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(255,255,255,0.055)_0%,rgba(255,255,255,0.015)_48%,transparent_74%)] sm:h-[420px] sm:w-[420px]"
+          className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.045)_0%,rgba(15,23,42,0.012)_45%,transparent_72%)] blur-2xl dark:hidden sm:h-[420px] sm:w-[420px]"
         />
         <div
-          className="absolute -right-24 bottom-8 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.03)_0%,transparent_70%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(255,255,255,0.04)_0%,transparent_70%)] sm:h-96 sm:w-96"
+          className="absolute -right-24 bottom-8 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.03)_0%,transparent_70%)] blur-2xl dark:hidden sm:h-96 sm:w-96"
         />
 
         {/* Soft Parallax Geometric Accent Layer (Desktop/Tablet Only for Android Perf) */}
@@ -390,18 +390,18 @@ export function MeetSDScene({ reducedMotion }: { reducedMotion: boolean }) {
           ref={bgParallaxRef}
           className="hidden h-full w-full select-none md:block"
         >
-          <span className="animate-gentle-float absolute top-14 right-10 font-display text-2xl text-[#171717]/[0.07] dark:text-white/[0.11]">
+          <span className="animate-gentle-float absolute top-14 right-10 font-display text-2xl text-[#171717]/[0.07] dark:text-white/[0.04]">
             &sum;
           </span>
-          <span className="animate-gentle-float [animation-delay:1.8s] absolute bottom-16 right-1/4 font-display text-xl text-[#171717]/[0.06] dark:text-[#F5F5F5]/[0.08]">
+          <span className="animate-gentle-float [animation-delay:1.8s] absolute bottom-16 right-1/4 font-display text-xl text-[#171717]/[0.06] dark:text-[#F5F5F5]/[0.04]">
             &int;
           </span>
-          <span className="animate-gentle-float [animation-delay:3.1s] absolute bottom-20 left-8 font-display text-xl text-[#171717]/[0.07] dark:text-white/[0.1]">
+          <span className="animate-gentle-float [animation-delay:3.1s] absolute bottom-20 left-8 font-display text-xl text-[#171717]/[0.07] dark:text-white/[0.04]">
             &pi;
           </span>
           <svg
             viewBox="0 0 120 120"
-            className="absolute top-1/3 right-6 h-24 w-24 text-[#171717]/[0.05] dark:text-white/[0.08]"
+            className="absolute top-1/3 right-6 h-24 w-24 text-[#171717]/[0.05] dark:text-white/[0.04]"
             fill="none"
           >
             <polygon
@@ -423,7 +423,7 @@ export function MeetSDScene({ reducedMotion }: { reducedMotion: boolean }) {
                 {/* Soft layered grayscale backlight behind the physical frame */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-2.5 rounded-3xl bg-gradient-to-br from-black/10 via-white/5 to-transparent opacity-80 blur-xl dark:from-white/10 dark:via-white/5 dark:to-transparent"
+                  className="pointer-events-none absolute -inset-2.5 rounded-3xl bg-gradient-to-br from-black/10 via-white/5 to-transparent opacity-80 blur-xl dark:hidden"
                 />
 
                 <div
@@ -451,7 +451,7 @@ export function MeetSDScene({ reducedMotion }: { reducedMotion: boolean }) {
                       transformStyle: "preserve-3d",
                     } as React.CSSProperties
                   }
-                  className="group relative overflow-hidden rounded-2xl border border-[#DFDFDB] bg-[#F0F0EE] shadow-[0_22px_48px_-18px_rgba(0,0,0,0.2),0_8px_24px_-12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:border-[#B8B8B0] hover:shadow-[0_28px_56px_-18px_rgba(0,0,0,0.26),0_12px_32px_-12px_rgba(0,0,0,0.12)] active:scale-[0.985] dark:border-[#2C2C30] dark:bg-[#171717] dark:shadow-[0_26px_60px_-18px_rgba(0,0,0,0.95),0_12px_32px_-12px_rgba(0,0,0,0.5)] dark:hover:border-[#555555] dark:hover:shadow-[0_32px_68px_-18px_rgba(0,0,0,1),0_16px_40px_-12px_rgba(255,255,255,0.08)]"
+                  className="group relative overflow-hidden rounded-2xl border border-[#DFDFDB] bg-[#F0F0EE] shadow-[0_22px_48px_-18px_rgba(0,0,0,0.2),0_8px_24px_-12px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:border-[#B8B8B0] hover:shadow-[0_28px_56px_-18px_rgba(0,0,0,0.26),0_12px_32px_-12px_rgba(0,0,0,0.12)] active:scale-[0.985] dark:border-[#292929] dark:bg-[#111111] dark:shadow-[0_26px_60px_-18px_rgba(0,0,0,0.95),0_12px_32px_-12px_rgba(0,0,0,0.5)] dark:hover:border-[#3A3A3A] dark:hover:shadow-[0_32px_68px_-18px_rgba(0,0,0,1),0_16px_40px_-12px_rgba(0,0,0,0.8)]"
                 >
                   {/* Cursor specular highlight over the physical card (desktop) */}
                   {desktop3DEnabled && (
@@ -460,7 +460,7 @@ export function MeetSDScene({ reducedMotion }: { reducedMotion: boolean }) {
                       style={{
                         opacity: "var(--spot-opacity)",
                         background:
-                          "radial-gradient(320px circle at var(--mx) var(--my), rgba(147,197,253,0.16), transparent 64%)",
+                          "radial-gradient(320px circle at var(--mx) var(--my), rgba(255,255,255,0.04), transparent 64%)",
                       }}
                       className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
                     />
@@ -485,7 +485,7 @@ export function MeetSDScene({ reducedMotion }: { reducedMotion: boolean }) {
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#F0F0EE] via-transparent to-black/15 dark:from-[#171717] dark:to-black/25"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#F0F0EE] via-transparent to-black/15 dark:from-[#111111] dark:to-black/35"
                     />
                   </div>
 
@@ -529,7 +529,7 @@ export function MeetSDScene({ reducedMotion }: { reducedMotion: boolean }) {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#171717] px-5 text-sm font-medium text-[#FAFAF8] dark:bg-[#F5F5F5] dark:text-[#080808]"
+                className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#171717] px-5 text-sm font-medium text-[#FAFAF8] dark:bg-[#242424] dark:text-[#EAEAEA]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 WhatsApp enquiry
@@ -609,7 +609,7 @@ export function MeetSDScene({ reducedMotion }: { reducedMotion: boolean }) {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#171717] px-6 py-2.5 text-xs font-medium text-[#FAFAF8] shadow-[0_10px_24px_-14px_rgba(0,0,0,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(0,0,0,0.25)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:bg-[#F5F5F5] dark:text-[#080808] dark:hover:shadow-[0_14px_30px_-10px_rgba(255,255,255,0.12)] dark:focus-visible:outline-[#F5F5F5] sm:w-auto sm:text-sm"
+                className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#171717] px-6 py-2.5 text-xs font-medium text-[#FAFAF8] shadow-[0_10px_24px_-14px_rgba(0,0,0,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(0,0,0,0.25)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:bg-[#242424] dark:text-[#EAEAEA] dark:hover:bg-[#303030] dark:focus-visible:outline-[#555555] sm:w-auto sm:text-sm"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Message on WhatsApp</span>

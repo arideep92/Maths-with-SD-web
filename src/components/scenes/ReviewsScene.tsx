@@ -118,7 +118,7 @@ export function ReviewsScene({ reducedMotion }: { reducedMotion: boolean }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View ${review.author} on Google Maps`}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E2DF] bg-[#FAFAF8] text-[#666666] transition-colors hover:text-[#171717] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#A1A1A1] dark:hover:text-[#F5F5F5]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E2DF] bg-[#FAFAF8] text-[#666666] transition-colors hover:text-[#171717] dark:border-[#292929] dark:bg-[#0D0D0D] dark:text-[#A1A1A1] dark:hover:text-[#EAEAEA]"
           >
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
@@ -131,11 +131,11 @@ export function ReviewsScene({ reducedMotion }: { reducedMotion: boolean }) {
     <section
       id="reviews"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-[#E2E2DF] bg-[#F0F0EE] py-12 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#171717] dark:text-[#F5F5F5] sm:py-22"
+      className="relative overflow-hidden border-t border-[#E2E2DF] bg-[#F0F0EE] py-12 text-[#171717] dark:border-[#292929] dark:bg-[#111111] dark:text-[#EAEAEA] sm:py-22"
     >
       <MathGlyph
         variant="orbit"
-        className="pointer-events-none absolute right-2 top-2 h-16 w-16 text-[#777777]/10 dark:text-white/[0.07] md:right-8 md:top-8 md:h-36 md:w-36 md:text-[#777777]/15 md:dark:text-white/10"
+        className="pointer-events-none absolute right-2 top-2 h-16 w-16 text-[#777777]/10 dark:text-white/[0.03] md:right-8 md:top-8 md:h-36 md:w-36 md:text-[#777777]/15 md:dark:text-white/5"
       />
       <div className="mx-auto max-w-5xl px-3.5 min-[360px]:px-4 sm:px-6">
         <div
@@ -143,7 +143,7 @@ export function ReviewsScene({ reducedMotion }: { reducedMotion: boolean }) {
           className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
         >
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E2DF] bg-[#FAFAF8] px-3 py-1 text-xs font-medium dark:border-[#2A2A2A] dark:bg-[#080808]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E2DF] bg-[#FAFAF8] px-3 py-1 text-xs font-medium dark:border-[#292929] dark:bg-[#0A0A0A]">
               <Star
                 className="h-3.5 w-3.5 fill-[#171717] text-[#171717] dark:fill-[#F5F5F5] dark:text-[#F5F5F5]"
                 aria-hidden="true"
@@ -166,7 +166,7 @@ export function ReviewsScene({ reducedMotion }: { reducedMotion: boolean }) {
             href={googleBusinessSummary.reviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-h-[42px] items-center justify-center gap-1.5 self-start rounded-full border border-[#E2E2DF] bg-[#FAFAF8] px-4.5 py-2 text-xs font-medium text-[#171717] transition-colors hover:bg-[#E7E7E4] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] dark:hover:bg-[#222222] sm:self-end"
+            className="group inline-flex min-h-[42px] items-center justify-center gap-1.5 self-start rounded-full border border-[#E2E2DF] bg-[#FAFAF8] px-4.5 py-2 text-xs font-medium text-[#171717] transition-colors hover:bg-[#E7E7E4] dark:border-[#292929] dark:bg-[#0A0A0A] dark:text-[#D4D4D4] dark:hover:bg-[#191919] sm:self-end"
           >
             <span>View All Reviews</span>
             <ArrowUpRight
@@ -204,7 +204,7 @@ export function ReviewsScene({ reducedMotion }: { reducedMotion: boolean }) {
                   onClick={() => setActiveIndex(idx)}
                   className={`h-2 rounded-full transition-all duration-200 ${
                     current
-                      ? "w-6 bg-[#171717] dark:bg-[#F5F5F5]"
+                      ? "w-6 bg-[#171717] dark:bg-[#A1A1A1]"
                       : "w-2 bg-[#C4C4BE] hover:bg-[#8E8E88] dark:bg-[#3A3A3E] dark:hover:bg-[#66666B]"
                   }`}
                 />
@@ -217,7 +217,7 @@ export function ReviewsScene({ reducedMotion }: { reducedMotion: boolean }) {
               type="button"
               onClick={prev}
               aria-label="Previous review"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E2DF] bg-[#FAFAF8] text-[#171717] transition-colors hover:bg-[#E7E7E4] active:scale-95 dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] dark:hover:bg-[#222222]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E2DF] bg-[#FAFAF8] text-[#171717] transition-colors hover:bg-[#E7E7E4] active:scale-95 dark:border-[#292929] dark:bg-[#0A0A0A] dark:text-[#D4D4D4] dark:hover:bg-[#191919]"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -225,7 +225,7 @@ export function ReviewsScene({ reducedMotion }: { reducedMotion: boolean }) {
               type="button"
               onClick={next}
               aria-label="Next review"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E2DF] bg-[#FAFAF8] text-[#171717] transition-colors hover:bg-[#E7E7E4] active:scale-95 dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] dark:hover:bg-[#222222]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E2DF] bg-[#FAFAF8] text-[#171717] transition-colors hover:bg-[#E7E7E4] active:scale-95 dark:border-[#292929] dark:bg-[#0A0A0A] dark:text-[#D4D4D4] dark:hover:bg-[#191919]"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>

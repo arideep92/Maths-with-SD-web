@@ -73,7 +73,7 @@ export function AdmissionsScene({ reducedMotion }: { reducedMotion: boolean }) {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-[#E2E2DF] bg-[#FAFAF8] py-12 text-[#171717] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] sm:py-22"
+      className="relative overflow-hidden border-t border-[#E2E2DF] bg-[#FAFAF8] py-12 text-[#171717] dark:border-[#292929] dark:bg-[#0A0A0A] dark:text-[#EAEAEA] sm:py-22"
     >
       <MathGlyph
         variant="graph"
@@ -109,8 +109,8 @@ export function AdmissionsScene({ reducedMotion }: { reducedMotion: boolean }) {
                   onClick={() => setSelectedTrack(track)}
                   className={`min-h-[38px] rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-95 ${
                     active
-                      ? "border-[#171717] bg-[#171717] text-[#FAFAF8] dark:border-[#F5F5F5] dark:bg-[#F5F5F5] dark:text-[#080808]"
-                      : "border-[#E2E2DF] bg-[#F0F0EE] text-[#666666] hover:border-[#C9C9C4] hover:text-[#171717] dark:border-[#2A2A2A] dark:bg-[#171717] dark:text-[#A1A1A1] dark:hover:border-[#3E3E42] dark:hover:text-[#F5F5F5]"
+                      ? "border-[#171717] bg-[#171717] text-[#FAFAF8] dark:border-[#383838] dark:bg-[#292929] dark:text-[#EAEAEA]"
+                      : "border-[#E2E2DF] bg-[#F0F0EE] text-[#666666] hover:border-[#C9C9C4] hover:text-[#171717] dark:border-[#292929] dark:bg-[#111111] dark:text-[#A1A1A1] dark:hover:border-[#383838] dark:hover:text-[#EAEAEA]"
                   }`}
                 >
                   {track}
@@ -125,7 +125,7 @@ export function AdmissionsScene({ reducedMotion }: { reducedMotion: boolean }) {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-h-[48px] w-full max-w-xs items-center justify-center gap-2.5 rounded-full bg-[#171717] px-7 py-3 text-sm font-medium text-[#FAFAF8] shadow-[0_12px_28px_-14px_rgba(0,0,0,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-92 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:bg-[#F5F5F5] dark:text-[#080808] dark:focus-visible:outline-[#F5F5F5] sm:w-auto sm:max-w-none"
+            className="group inline-flex min-h-[48px] w-full max-w-xs items-center justify-center gap-2.5 rounded-full bg-[#171717] px-7 py-3 text-sm font-medium text-[#FAFAF8] shadow-[0_12px_28px_-14px_rgba(0,0,0,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-92 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:bg-[#242424] dark:text-[#EAEAEA] dark:hover:bg-[#303030] dark:focus-visible:outline-[#555555] sm:w-auto sm:max-w-none"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Enquire on WhatsApp</span>
@@ -159,7 +159,7 @@ export function AdmissionsScene({ reducedMotion }: { reducedMotion: boolean }) {
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-[#E2E2DF] bg-[#FAFAF8] px-3 py-1.5 text-xs font-medium text-[#171717] transition-colors hover:bg-[#E7E7E4] active:scale-95 dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] dark:hover:bg-[#222222]"
+                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-[#E2E2DF] bg-[#FAFAF8] px-3 py-1.5 text-xs font-medium text-[#171717] transition-colors hover:bg-[#E7E7E4] active:scale-95 dark:border-[#292929] dark:bg-[#111111] dark:text-[#D4D4D4] dark:hover:bg-[#191919]"
                 >
                   {copied ? (
                     <>
@@ -177,7 +177,7 @@ export function AdmissionsScene({ reducedMotion }: { reducedMotion: boolean }) {
                   href={siteConfig.contact.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-full border border-[#E2E2DF] bg-[#FAFAF8] px-3.5 py-1.5 text-xs font-medium text-[#171717] transition-colors hover:bg-[#E7E7E4] dark:border-[#2A2A2A] dark:bg-[#080808] dark:text-[#F5F5F5] dark:hover:bg-[#222222]"
+                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-full border border-[#E2E2DF] bg-[#FAFAF8] px-3.5 py-1.5 text-xs font-medium text-[#171717] transition-colors hover:bg-[#E7E7E4] dark:border-[#292929] dark:bg-[#111111] dark:text-[#D4D4D4] dark:hover:bg-[#191919]"
                 >
                   <span>Open Map</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -191,7 +191,7 @@ export function AdmissionsScene({ reducedMotion }: { reducedMotion: boolean }) {
                 src={siteConfig.contact.mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full border-0 dark:brightness-90 dark:contrast-105"
+                className="h-full w-full border-0"
               />
             </div>
           </DepthCard>

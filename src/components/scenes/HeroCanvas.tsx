@@ -492,13 +492,13 @@ function HeroCanvasFallback() {
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-full w-full items-center justify-center text-[#404040] dark:text-[#D4D4D4]"
+      className="relative flex h-full w-full items-center justify-center text-[#404040] dark:text-[#A1A1A1]"
     >
       <div className="relative aspect-square h-[72%] max-h-[330px]">
         <div className="absolute inset-[8%] rounded-full border border-current/15" />
         <div className="absolute inset-[18%] rounded-full border border-current/40 [transform:rotateX(68deg)_rotateZ(24deg)]" />
         <div className="absolute inset-[18%] rounded-full border border-current/25 [transform:rotateX(68deg)_rotateZ(-38deg)]" />
-        <div className="absolute inset-[22%] rounded-[28%] border border-current/55 bg-current/[0.025] shadow-[0_0_55px_rgba(23,23,23,0.06)] dark:shadow-[0_0_55px_rgba(255,255,255,0.08)] [clip-path:polygon(50%_0%,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)]">
+        <div className="absolute inset-[22%] rounded-[28%] border border-current/55 bg-current/[0.025] shadow-[0_0_55px_rgba(23,23,23,0.06)] dark:shadow-none [clip-path:polygon(50%_0%,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)]">
           <svg viewBox="0 0 100 100" className="h-full w-full" fill="none">
             <path d="M50 0 93 25v50l-43 25L7 75V25L50 0Z M7 25l86 50M93 25 7 75M50 0v100M7 25l43 50 43-50M93 75 50 25 7 75" stroke="currentColor" strokeOpacity=".75" strokeWidth=".7" />
             <circle cx="50" cy="0" r="2" fill="currentColor" />
@@ -509,8 +509,8 @@ function HeroCanvasFallback() {
             <circle cx="7" cy="25" r="2" fill="currentColor" fillOpacity=".65" />
           </svg>
         </div>
-        <span className="absolute left-[8%] top-[46%] h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_12px_4px_rgba(23,23,23,.12)] dark:shadow-[0_0_12px_4px_rgba(255,255,255,.28)]" />
-        <span className="absolute right-[9%] top-[31%] h-1 w-1 rounded-full bg-current/60 shadow-[0_0_10px_3px_rgba(23,23,23,.1)] dark:shadow-[0_0_10px_3px_rgba(255,255,255,.18)]" />
+        <span className="absolute left-[8%] top-[46%] h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_12px_4px_rgba(23,23,23,.12)] dark:shadow-none" />
+        <span className="absolute right-[9%] top-[31%] h-1 w-1 rounded-full bg-current/60 shadow-[0_0_10px_3px_rgba(23,23,23,.1)] dark:shadow-none" />
       </div>
     </div>
   );

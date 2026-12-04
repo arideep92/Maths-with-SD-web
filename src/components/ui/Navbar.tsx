@@ -93,8 +93,8 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
           scrolled
-            ? "border-b border-[#E2E2DF] bg-[#FAFAF8]/95 backdrop-blur-xl dark:border-[#2A2A2A] dark:bg-[#080808]/95"
-            : "bg-[#FAFAF8]/85 backdrop-blur-md dark:bg-[#080808]/80"
+            ? "border-b border-[#E2E2DF] bg-[#FAFAF8]/95 backdrop-blur-xl dark:border-[#292929] dark:bg-[#0A0A0A]/95"
+            : "bg-[#FAFAF8]/85 backdrop-blur-md dark:bg-[#0A0A0A]/80"
         }`}
       >
         <div
@@ -142,7 +142,7 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[#E2E2DF] bg-[#F0F0EE] px-2.5 text-xs font-medium text-[#171717] transition-colors hover:bg-[#E7E7E4] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:border-[#2A2A2A] dark:bg-[#171717] dark:text-[#F5F5F5] dark:hover:bg-[#222222] dark:focus-visible:outline-[#F5F5F5] sm:px-3"
+              className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-[#E2E2DF] bg-[#F0F0EE] px-2.5 text-xs font-medium text-[#171717] transition-colors hover:bg-[#E7E7E4] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:border-[#292929] dark:bg-[#151515] dark:text-[#D4D4D4] dark:hover:bg-[#202020] dark:focus-visible:outline-[#777777] sm:px-3"
             >
               {mounted ? (
                 isDark ? (
@@ -167,7 +167,7 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E2E2DF] bg-[#F0F0EE] text-[#171717] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:border-[#2A2A2A] dark:bg-[#171717] dark:text-[#F5F5F5] dark:focus-visible:outline-[#F5F5F5] md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E2E2DF] bg-[#F0F0EE] text-[#171717] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] dark:border-[#292929] dark:bg-[#151515] dark:text-[#D4D4D4] dark:focus-visible:outline-[#777777] md:hidden"
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -179,7 +179,7 @@ export function Navbar({ theme, mounted, onToggleTheme }: NavbarProps) {
       <div
         id="mobile-nav"
         aria-hidden={!open}
-        className={`fixed inset-x-0 top-14 z-40 border-b border-[#E2E2DF] bg-[#FAFAF8]/98 px-4 backdrop-blur-2xl transition-all duration-200 ease-out dark:border-[#2A2A2A] dark:bg-[#080808]/98 md:hidden ${
+        className={`fixed inset-x-0 top-14 z-40 border-b border-[#E2E2DF] bg-[#FAFAF8]/98 px-4 backdrop-blur-2xl transition-all duration-200 ease-out dark:border-[#292929] dark:bg-[#0A0A0A]/98 md:hidden ${
           open
             ? "pointer-events-auto translate-y-0 py-2 opacity-100"
             : "pointer-events-none -translate-y-2 h-0 overflow-hidden border-b-0 py-0 opacity-0"

@@ -24,7 +24,7 @@ function Shards() {
           data-rx={shard.rx}
           data-ry={shard.ry}
           style={{ clipPath: shard.clip }}
-          className="absolute left-[42%] top-[38%] h-[22%] w-[20%] opacity-0 border border-[#737373]/60 bg-[#737373]/55 dark:border-white/60 dark:bg-white/50"
+          className="absolute left-[42%] top-[38%] h-[22%] w-[20%] opacity-0 border border-[#737373]/60 bg-[#737373]/55 dark:border-[#555555]/40 dark:bg-[#333333]/35"
         />
       ))}
     </div>
@@ -96,7 +96,7 @@ export function ScrollMotion({ reducedMotion }: { reducedMotion: boolean }) {
               ? Math.sin(((phase - 0.3) / 0.22) * Math.PI)
               : 0;
 
-          shard.style.opacity = String(burst * 0.9);
+          shard.style.opacity = String(burst * 0.35);
           shard.style.transform = `translate3d(${xVector * burst}px, ${yVector * burst}px, ${240 * burst}px) rotateX(${rotationX * burst}deg) rotateY(${rotationY * burst}deg) scale(${0.35 + burst * 0.8})`;
         });
       });
@@ -126,21 +126,21 @@ export function ScrollMotion({ reducedMotion }: { reducedMotion: boolean }) {
     >
       <div
         data-scroll-depth
-        className="absolute -left-12 top-[14vh] h-36 w-36 opacity-[0.08] text-[#737373] [transform-style:preserve-3d] dark:text-[#D4D4D4] md:-left-20 md:h-64 md:w-64"
+        className="absolute -left-12 top-[14vh] h-36 w-36 opacity-[0.05] text-[#737373] [transform-style:preserve-3d] dark:text-[#A1A1A1] md:-left-20 md:h-64 md:w-64"
       >
         <MathGlyph variant="polyhedron" animated={false} className="h-full w-full" />
         <Shards />
       </div>
       <div
         data-scroll-depth
-        className="absolute -right-14 top-[42vh] h-40 w-40 opacity-[0.08] text-[#737373] [transform-style:preserve-3d] dark:text-[#D4D4D4] md:-right-24 md:h-72 md:w-72"
+        className="absolute -right-14 top-[42vh] h-40 w-40 opacity-[0.05] text-[#737373] [transform-style:preserve-3d] dark:text-[#A1A1A1] md:-right-24 md:h-72 md:w-72"
       >
         <MathGlyph variant="orbit" animated={false} className="h-full w-full" />
         <Shards />
       </div>
       <div
         data-scroll-depth
-        className="absolute bottom-[10vh] left-[28%] h-32 w-32 opacity-[0.08] text-[#737373] [transform-style:preserve-3d] dark:text-[#D4D4D4] md:left-[34%] md:h-52 md:w-52"
+        className="absolute bottom-[10vh] left-[28%] h-32 w-32 opacity-[0.05] text-[#737373] [transform-style:preserve-3d] dark:text-[#A1A1A1] md:left-[34%] md:h-52 md:w-52"
       >
         <MathGlyph variant="graph" animated={false} className="h-full w-full" />
         <Shards />

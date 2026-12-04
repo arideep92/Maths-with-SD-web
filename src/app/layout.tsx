@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://maths-with-sd.pages.dev"),
   title: "Maths with SD | Concept-Focused Mathematics Coaching",
   description:
-    "Concept-focused mathematics coaching by Soumen Das (B.Tech in Computer Science and Engineering, Jadavpur University) for ICSE, ISC, CBSE, WBBSE, WBCHSE, WBJEE & JEE in Bidhannagar, Kolkata.",
+    "Concept-focused mathematics coaching by Soumen Das (B.E Computer Science and Engineering, Jadavpur University) for ICSE, ISC, CBSE, WBBSE, WBCHSE, WBJEE & JEE in Bidhannagar, Kolkata.",
   keywords: [
     "Maths with SD",
     "Soumen Das Mathematics",
@@ -60,7 +60,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#080808" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
     { media: "(prefers-color-scheme: light)", color: "#FAFAF8" },
   ],
 };
@@ -122,10 +122,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
         />
       </head>
-      <body className="min-h-screen bg-[#FAFAF8] text-[#171717] antialiased selection:bg-[#171717] selection:text-[#FAFAF8] dark:bg-[#080808] dark:text-[#F5F5F5] dark:selection:bg-[#F5F5F5] dark:selection:text-[#080808]">
+      <body className="min-h-screen bg-[#FAFAF8] text-[#171717] antialiased selection:bg-[#171717] selection:text-[#FAFAF8] dark:bg-[#0A0A0A] dark:text-[#EAEAEA] dark:selection:bg-[#D4D4D4] dark:selection:text-[#111111]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-[#171717] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-[#FAFAF8] dark:focus:bg-[#F5F5F5] dark:focus:text-[#080808]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-[#171717] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-[#FAFAF8] dark:focus:bg-[#242424] dark:focus:text-[#EAEAEA]"
         >
           Skip to main content
         </a>

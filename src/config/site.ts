@@ -58,7 +58,7 @@ export const siteConfig = {
     name: "Soumen Das",
     monogram: "SD",
     portraitPath: "/assets/images/teacher/soumen-das.webp",
-    qualification: "B.Tech in Computer Science and Engineering",
+    qualification: "B.E Computer Science and Engineering",
     university: "Jadavpur University",
     headline: "Conceptual Understanding Over Memorization.",
     philosophy:
@@ -84,7 +84,7 @@ export const siteConfig = {
       },
       {
         label: "Qualification",
-        value: "B.Tech in Computer Science and Engineering, Jadavpur University",
+        value: "B.E Computer Science and Engineering, Jadavpur University",
       },
       {
         label: "Primary Focus",
